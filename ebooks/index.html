@@ -106,7 +106,7 @@
   .toc-list li{padding:8px 0;border-bottom:1px dashed var(--line)}
   .toc-wait{color:var(--muted);font-size:17px}
 .pending{border:0;cursor:default;background:#e5ece8;color:#43594f;opacity:1;width:100%;font-family:inherit}.price{font-weight:700}.price small{font-weight:400;font-size:15px}.cover-img{aspect-ratio:3/4;object-fit:contain}.cat{border-top:5px solid var(--topic);background:var(--panel);border-radius:20px;padding:28px 20px!important;margin-top:30px}.cat .cover{background:var(--topic)}#pension{--topic:#2f6f5e;--panel:#e7f2eb}#tax{--topic:#764ca0;--panel:#f1eafa}#invest{--topic:#356da0;--panel:#e9f1fb}#health{--topic:#a34c67;--panel:#faedf1}#history{--topic:#9a682b;--panel:#f7eedf}#culture{--topic:#237c81;--panel:#e4f3f2}.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}.toc a,.buy{min-height:60px;font-size:20px}.body h4{margin:10px 0;font-size:20px}@media(max-width:600px){.cat{padding:22px 14px!important}.top .wrap{height:auto;min-height:80px;gap:10px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}.top-buy{font-size:16px}.hero{padding-top:36px}}
-</style>
+#digital{--topic:#3557a0;--panel:#edf0fc}#safety{--topic:#a65c2b;--panel:#fff2e7}</style>
 </head>
 <body>
 
@@ -121,7 +121,7 @@
   <div class="hero">
     <span class="eyebrow">노후·절세·건강을 건너는 한 걸음</span>
     <h1>인생 후반을 건너는<br><em>징검다리 전자책</em></h1>
-    <p>연금 · 복지, 은퇴 · 투자, 세금 · 절세, 건강 · 보험, 역사 · 산책, 차 · 생활.<br>판매용 전자책 14권을 주제별로 골라보세요. 현재 판매 준비 중이며 승인 후 구매 링크를 연결합니다.</p>
+    <p>연금 · 복지, 은퇴 · 투자, 세금 · 절세, 건강 · 보험, 역사 · 산책, 차 · 생활.<br>판매용 전자책 17권을 주제별로 골라보세요. 크몽에 등록된 17권 모두 승인 대기 중입니다. 2026.11.29 확인. 승인 후 구매 링크를 연결합니다.</p>
     <nav class="toc" aria-label="목차">
       <a href="#pension">연금 · 복지</a>
       <a href="#tax">세금 · 절세</a>
@@ -129,7 +129,7 @@
       <a href="#health">건강 · 보험</a>
       <a href="#history">역사 · 산책</a>
       <a href="#culture">차 · 생활</a>
-      <a href="#how">구매 방법</a>
+      <a href="#digital">디지털 · AI</a><a href="#safety">생활 · 안전</a><a href="#how">구매 방법</a>
     </nav>
   </div>
 
@@ -139,7 +139,7 @@
   <div class="how" id="how">
     <h2>구매 방법</h2>
     <div class="steps">
-      <div class="step"><b>1</b><div>현재 판매 준비 중입니다. 승인된 책부터 구매 링크를 연결합니다.</div></div>
+      <div class="step"><b>1</b><div>현재 17권 모두 크몽 심사 중입니다. 승인된 책부터 구매 링크를 연결합니다.</div></div>
       <div class="step"><b>2</b><div>구매 버튼이 연결되면 크몽 상품 페이지에서 내용과 최종 가격을 확인해 주세요.</div></div>
       <div class="step"><b>3</b><div>파일 제공 방식과 환불 조건은 구매 전 해당 크몽 상품 페이지에서 확인해 주세요.</div></div>
       <div class="step"><b>4</b><div>내용 문의: <a href="mailto:limjongtaek19@gmail.com">limjongtaek19@gmail.com</a></div></div>
@@ -179,6 +179,8 @@
 const KMONG_PROFILE = "https://kmong.com/@" + encodeURIComponent("백세길잡이가이드");
 
 const CATEGORIES = [
+ {id:"digital",name:"디지털 · AI",sub:"기술과 함께 일상을 넓히는 배움입니다."},
+ {id:"safety",name:"생활 · 안전",sub:"예방과 대응으로 일상을 지킵니다."},
   { id:"pension", name:"연금 · 복지", sub:"월급이 끊긴 뒤에도 매달 들어오는 돈을 설계합니다." },
   { id:"tax",     name:"세금 · 절세", sub:"알면 돌려받고, 모르면 놓치는 세금 이야기." },
   { id:"invest",  name:"은퇴 · 투자",      sub:"은퇴 후에도 꾸준한 현금흐름을 만드는 투자." },
@@ -189,25 +191,65 @@ const CATEGORIES = [
 
 const BOOKS = [
   {
-    "cat": "pension",
-    "color": "c1",
-    "tag": "",
-    "title": "집 한 채로 평생 월급 받기",
-    "subtitle": "2026 개정 주택연금 총정리 가이드",
-    "author": "백세길잡이",
-    "img": "../images/ebook-cover.jpg",
-    "toc": null,
+    "cat": "digital",
+    "title": "60부터 시작하는 스마트폰 AI 생활 - 따라 하기",
+    "subtitle": "스마트폰 AI 생활을 따라 하며 익히는 안내서입니다.",
+    "color": "c2",
+    "tag": "스마트폰 · AI · 따라 하기",
+    "author": "징검다리",
+    "kmongId": "882117",
+    "price": 10000,
     "kmong": "",
-    "price": 12000
+    "toc": null,
+    "img": "https://static.cdn.kmong.com/gigs/hHOYW1795815942.png?w=214"
+  },
+  {
+    "cat": "safety",
+    "title": "목소리는 진짜였다 - 보이스피싱 예방 대응 가이드",
+    "subtitle": "보이스피싱 예방과 대응을 주제로 다룬 안내서입니다.",
+    "color": "c2",
+    "tag": "보이스피싱 · 예방 · 대응",
+    "author": "징검다리",
+    "kmongId": "881786",
+    "price": 10000,
+    "kmong": "",
+    "toc": null,
+    "img": "https://static.cdn.kmong.com/gigs/oNp3s1795783332.png?w=214"
+  },
+  {
+    "cat": "digital",
+    "title": "AI 시대 스크린은 알고 있었다 - 영화로 읽는 AI",
+    "subtitle": "영화를 통해 AI 시대의 변화를 읽는 전자책입니다.",
+    "color": "c4",
+    "tag": "영화로 읽는 AI",
+    "author": "징검다리",
+    "kmongId": "876174",
+    "price": 10000,
+    "kmong": "",
+    "toc": null,
+    "img": "https://static.cdn.kmong.com/gigs/dvAuB1795441363.png?w=214"
   },
   {
     "cat": "pension",
     "color": "c1",
     "tag": "",
-    "title": "연금 4층 집짓기",
+    "title": "집 한 채로 평생 월급 받기 - 주택연금 가이드",
+    "subtitle": "2026 개정 주택연금 총정리 가이드",
+    "author": "백세길잡이",
+    "img": "https://static.cdn.kmong.com/gigs/67cA61794871803.png?w=214",
+    "toc": null,
+    "kmong": "",
+    "price": 12000,
+    "kmongId": "867584"
+  },
+  {
+    "cat": "pension",
+    "color": "c1",
+    "tag": "",
+    "title": "연금 4층 집짓기 - 국민 퇴직 개인 주택연금",
     "subtitle": "국민·퇴직·개인·주택연금 한 층씩 깊이 파헤치기",
     "author": "백세길잡이",
-    "img": "../images/ebooks/pension4.jpg",
+    "img": "https://static.cdn.kmong.com/gigs/BNgWg1794723383.png?w=214",
     "toc": [
       "이 책을 읽기 전에",
       "1층 국민연금 — 평생 나오는 기초 공사",
@@ -217,16 +259,17 @@ const BOOKS = [
       "맺음말 · 확인처 · 참고 자료"
     ],
     "kmong": "",
-    "price": 10000
+    "price": 10000,
+    "kmongId": "865794"
   },
   {
     "cat": "tax",
     "color": "c1",
     "tag": "",
-    "title": "13월의 월급 제대로 받기",
+    "title": "13월의 월급 제대로 받기 - 2026 연말정산",
     "subtitle": "2026년 귀속 연말정산 실전 가이드",
     "author": "백세길잡이",
-    "img": "../images/ebooks/yearend.jpg",
+    "img": "https://static.cdn.kmong.com/gigs/VGTBI1794715678.png?w=214",
     "toc": [
       "머리말 — 연말정산은 12월에 끝납니다",
       "1장. 5분 만에 이해하는 연말정산의 구조",
@@ -247,16 +290,17 @@ const BOOKS = [
       "부록 2. 우리 집 연말정산 점검표"
     ],
     "kmong": "",
-    "price": 10000
+    "price": 10000,
+    "kmongId": "865632"
   },
   {
     "cat": "tax",
     "color": "c1",
     "tag": "",
-    "title": "절세계좌 길잡이",
+    "title": "절세계좌 길잡이 - 연금저축 IRP ISA 활용법",
     "subtitle": "연금저축·IRP·ISA부터 청년미래적금·비과세종합저축까지",
     "author": "백세길잡이",
-    "img": "../images/ebooks/taxaccount.jpg",
+    "img": "https://static.cdn.kmong.com/gigs/HzuYh1794716153.png?w=214",
     "toc": [
       "1장. 절세계좌, 왜 지금 알아야 할까",
       "2장. 연금저축 — 누구나 만드는 세액공제 통장",
@@ -271,16 +315,17 @@ const BOOKS = [
       "부록 D. 2026 세제개편안 항목별 정리"
     ],
     "kmong": "",
-    "price": 10000
+    "price": 10000,
+    "kmongId": "865705"
   },
   {
     "cat": "invest",
     "color": "c1",
     "tag": "",
-    "title": "은퇴대비 배당ETF 투자",
+    "title": "은퇴대비 배당ETF 투자 - 재투자와 인출 설계",
     "subtitle": "100% 재투자에서 7:3 인출까지",
     "author": "바람이 전하는 말",
-    "img": "../images/ebooks/dividend.jpg",
+    "img": "https://static.cdn.kmong.com/gigs/bzIAJ1794724797.png?w=214",
     "toc": [
       "프롤로그 · \"얼마나 벌까\"에서 \"얼마나 오래 살아갈까\"로",
       "먼저 결론부터 · 한 장 요약",
@@ -293,16 +338,17 @@ const BOOKS = [
       "부록 2 · 노후자금 설계 시뮬레이션 요약"
     ],
     "kmong": "",
-    "price": 10000
+    "price": 10000,
+    "kmongId": "865816"
   },
   {
     "cat": "health",
     "color": "c1",
     "tag": "",
-    "title": "건강검진 해독가이드",
+    "title": "건강검진 해독가이드 - 결과표와 검사 용어 읽기",
     "subtitle": "숫자 하나, 판정 한 줄까지 내 몸의 성적표를 쉽게 읽는 법",
     "author": "백세길잡이",
-    "img": "../images/ebooks/checkup.jpg",
+    "img": "https://static.cdn.kmong.com/gigs/cgL5D1794726845.png?w=214",
     "toc": [
       "머리말",
       "1장. 결과표 첫 장부터 읽기",
@@ -334,16 +380,17 @@ const BOOKS = [
       "부록 6. 실전 연습 — 가상의 결과표 한 장 읽기"
     ],
     "kmong": "",
-    "price": 10000
+    "price": 10000,
+    "kmongId": "865839"
   },
   {
     "cat": "health",
     "color": "c1",
     "tag": "",
-    "title": "지인 따라 든 보험, 지금 점검하세요",
+    "title": "지인 따라 든 보험 - 가입과 보장 점검 가이드",
     "subtitle": "보험 가입 체크포인트 가이드",
     "author": "백세길잡이",
-    "img": "../images/ebooks/insurance.jpg",
+    "img": "https://static.cdn.kmong.com/gigs/q0vdE1794727055.png?w=214",
     "toc": [
       "인사말",
       "1장. 왜 '권유받아 든 보험'이 문제일까",
@@ -362,16 +409,17 @@ const BOOKS = [
       "부록 3. 도움받을 수 있는 곳"
     ],
     "kmong": "",
-    "price": 10000
+    "price": 10000,
+    "kmongId": "865841"
   },
   {
     "cat": "culture",
     "color": "c1",
     "tag": "",
-    "title": "처음 만나는 중국차",
+    "title": "처음 만나는 중국차 - 종류부터 우리기와 다도까지",
     "subtitle": "차 한 잔으로 떠나는 여섯 빛깔 여행",
     "author": "징검다리",
-    "img": "../images/ebooks/tea.jpg",
+    "img": "https://static.cdn.kmong.com/gigs/eKgWU1794730109.png?w=214",
     "toc": [
       "들어가며 — 왜 지금 중국차인가",
       "1장. 차나무 한 그루, 여섯 가지 빛깔",
@@ -394,16 +442,17 @@ const BOOKS = [
       "부록 2. 한눈에 보는 중국차 용어 사전"
     ],
     "kmong": "",
-    "price": 10000
+    "price": 10000,
+    "kmongId": "865890"
   },
   {
     "cat": "history",
     "color": "c1",
     "tag": "",
-    "title": "인사동·익선동·청계천 걸어서 만나는 서울의 시간",
+    "title": "서울의 시간 - 인사동 익선동 청계천 산책",
     "subtitle": "서울 도심 하루 산책 가이드 · 증보판",
     "author": "징검다리",
-    "img": "../images/ebooks/seoulwalk.jpg",
+    "img": "https://static.cdn.kmong.com/gigs/i7wF31794739559.png?w=214",
     "toc": [
       "들어가며 — 이 동네와 맺은 인연",
       "떠나기 전에 — 산책 준비와 이 책 사용법",
@@ -417,11 +466,12 @@ const BOOKS = [
       "28. 자주 묻는 질문"
     ],
     "kmong": "",
-    "price": 12000
+    "price": 12000,
+    "kmongId": "866023"
   },
   {
     "cat": "pension",
-    "title": "기초연금 제대로 받기",
+    "title": "기초연금 제대로 받기 - 대상 금액 신청 가이드",
     "subtitle": "대상 · 신청 · 감액 · 탈락 대처",
     "author": "백세길잡이",
     "pages": 42,
@@ -429,11 +479,13 @@ const BOOKS = [
     "tag": "새로 담은 책",
     "price": 10000,
     "toc": null,
-    "kmong": ""
+    "kmong": "",
+    "kmongId": "873762",
+    "img": "https://static.cdn.kmong.com/gigs/lVTsZ1795303774.png?w=214"
   },
   {
     "cat": "pension",
-    "title": "부모님 혜택 30가지, 꼭 챙기세요",
+    "title": "부모님 혜택 30가지 - 정부 지원 신청 가이드",
     "subtitle": "정부 지원의 대상 · 혜택 · 신청 방법",
     "author": "백세길잡이",
     "pages": 28,
@@ -441,7 +493,9 @@ const BOOKS = [
     "tag": "새로 담은 책",
     "price": 10000,
     "toc": null,
-    "kmong": ""
+    "kmong": "",
+    "kmongId": "873763",
+    "img": "https://static.cdn.kmong.com/gigs/ZjhtB1795303984.png?w=214"
   },
   {
     "cat": "history",
@@ -453,7 +507,9 @@ const BOOKS = [
     "tag": "새로 담은 책",
     "price": 10000,
     "toc": null,
-    "kmong": ""
+    "kmong": "",
+    "kmongId": "873602",
+    "img": "https://static.cdn.kmong.com/gigs/GHGZF1795272520.png?w=214"
   },
   {
     "cat": "culture",
@@ -465,11 +521,13 @@ const BOOKS = [
     "tag": "새로 담은 책",
     "price": 10000,
     "toc": null,
-    "kmong": ""
+    "kmong": "",
+    "kmongId": "874684",
+    "img": "https://static.cdn.kmong.com/gigs/IiibW1795353819.png?w=214"
   },
   {
     "cat": "health",
-    "title": "당뇨 관리 생활 백서",
+    "title": "당뇨 관리 생활 백서 - 식단 운동 기록 가이드",
     "subtitle": "식단 · 운동 · 혈당 기록 등 생활 관리 안내",
     "author": "백세길잡이",
     "pages": 63,
@@ -477,7 +535,9 @@ const BOOKS = [
     "tag": "새로 담은 책",
     "price": 10000,
     "toc": null,
-    "kmong": ""
+    "kmong": "",
+    "kmongId": "874707",
+    "img": "https://static.cdn.kmong.com/gigs/fUIr81795355489.png?w=214"
   }
 ];
 
@@ -498,9 +558,9 @@ CATEGORIES.forEach((cat,i)=>{
           <div class="au">${esc(b.author)} 지음</div>
         </div>`}
         <div class="body">
-          <h3 class="toc-h">${esc(b.title)}</h3><p>${esc(b.subtitle)}</p><p>${esc(b.author)} 지음${b.pages?` · ${b.pages}쪽`:""}</p><p class="price">${b.price.toLocaleString("ko-KR")}원 <small>등록·판매 예정 가격</small></p><h4>주요 목차</h4>
+          <h3 class="toc-h">${esc(b.title)}</h3><p>${esc(b.subtitle)}</p><p>${esc(b.author)} 지음${b.pages?` · ${b.pages}쪽`:""}</p><p class="price">${b.price.toLocaleString("ko-KR")}원 <small>등록·판매 예정 가격</small></p><p>크몽 서비스 #${esc(b.kmongId)} · 승인 대기 중</p><h4>주요 목차</h4>
           ${b.toc?`<ol class="toc-list">${b.toc.map(t=>`<li>${esc(t)}</li>`).join("")}</ol>`:`<p class="toc-wait">목차는 곧 올려 드립니다.</p>`}
-          ${b.kmong?`<a class="buy" href="${esc(b.kmong)}" target="_blank" rel="noopener">크몽에서 구매하기<small>가격·미리보기는 크몽에서 확인</small></a>`:`<button class="buy pending" disabled>판매 준비 중<small>크몽 승인 후 구매 링크가 연결됩니다</small></button>`}
+          ${b.kmong?`<a class="buy" href="${esc(b.kmong)}" target="_blank" rel="noopener">크몽에서 구매하기<small>가격·미리보기는 크몽에서 확인</small></a>`:`<button class="buy pending" disabled>크몽 심사 중<small>크몽 승인 후 구매 링크가 연결됩니다</small></button>`}
         </div>
       </article>`).join("")}
     </div>`;
