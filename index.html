@@ -27,6 +27,8 @@
 <style>
 body{margin:0;background:#F3F5F4}
 a{color:#1D2B2A}a:hover{color:#0E5A4E}
+.latest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+@media(max-width:600px){[style*="minmax(300px"]{grid-template-columns:1fr!important}main{padding-left:16px!important;padding-right:16px!important}section{min-width:0}a{overflow-wrap:anywhere}}
 </style>
 </head>
 <body>
@@ -45,7 +47,7 @@ a{color:#1D2B2A}a:hover{color:#0E5A4E}
 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px">
 <a href="#channels" style="display: inline-flex; align-items: center; min-height: 60px; padding: 0 30px; border-radius: 30px; background: #F2B544; color: #1D2B2A; font-weight: 700; font-size: 20px; text-decoration: none">채널 바로가기</a>
 <a href="#ebook" style="display: inline-flex; align-items: center; min-height: 60px; padding: 0 30px; border-radius: 30px; border: 2px solid #FFFFFF; color: #FFFFFF; font-weight: 700; font-size: 20px; text-decoration: none">전자책 보기</a>
-<a href="#wp-posts" style="display: inline-flex; align-items: center; min-height: 60px; padding: 0 30px; border-radius: 30px; border: 2px solid #FFFFFF; color: #FFFFFF; font-weight: 700; font-size: 20px; text-decoration: none">새 글 보기</a>
+<a href="#latest" style="display: inline-flex; align-items: center; min-height: 60px; padding: 0 30px; border-radius: 30px; border: 2px solid #FFFFFF; color: #FFFFFF; font-weight: 700; font-size: 20px; text-decoration: none">블로그 · 인스타 최신글</a>
 <a href="#shop" style="display: inline-flex; align-items: center; min-height: 60px; padding: 0 30px; border-radius: 30px; border: 2px solid #FFFFFF; color: #FFFFFF; font-weight: 700; font-size: 20px; text-decoration: none">쇼핑</a>
 <a href="#travel" style="display: inline-flex; align-items: center; min-height: 60px; padding: 0 30px; border-radius: 30px; border: 2px solid #FFFFFF; color: #FFFFFF; font-weight: 700; font-size: 20px; text-decoration: none">여행에세이</a>
 </div>
@@ -54,37 +56,15 @@ a{color:#1D2B2A}a:hover{color:#0E5A4E}
 
 <main style="max-width: 1040px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 72px">
 
-<section style="margin-top: -40px; background: #FFFFFF; border-radius: 24px; padding: 40px 32px; box-shadow: 0 8px 30px rgba(29,43,42,0.08)">
-<h2 style="margin: 0 0 8px; font-size: 28px; font-weight: 900">지금 연재 중</h2>
-<p style="margin: 0 0 28px; font-size: 16px; color: #4A5A58">처음부터 차근차근 읽기 좋은 시리즈입니다.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
-<a href="https://m.blog.naver.com/moonlighting2025" target="_blank" rel="noopener" style="display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 18px; background: #E6F1EE; text-decoration: none; color: #1D2B2A">
-<span style="font-size: 13px; font-weight: 700; color: #1F6E62">생활 경제 · 20편 연재</span>
-<strong style="font-size: 20px; line-height: 1.4">연말정산 완전정복</strong>
-<span style="font-size: 15px; line-height: 1.6; color: #4A5A58">이틀에 한 편씩 올라갑니다.</span>
-</a>
-<a href="https://m.blog.naver.com/moonlighting2025" target="_blank" rel="noopener" style="display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 18px; background: #E6F1EE; text-decoration: none; color: #1D2B2A">
-<span style="font-size: 13px; font-weight: 700; color: #1F6E62">노후 설계</span>
-<strong style="font-size: 20px; line-height: 1.4">주택연금과 연금 4총사</strong>
-<span style="font-size: 15px; line-height: 1.6; color: #4A5A58">국민·퇴직·개인·주택연금을 한 번에 정리했습니다.</span>
-</a>
-<a href="https://m.blog.naver.com/moonlighting2025" target="_blank" rel="noopener" style="display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 18px; background: #FBEDE4; text-decoration: none; color: #1D2B2A">
-<span style="font-size: 13px; font-weight: 700; color: #A8441A">마음공부</span>
-<strong style="font-size: 20px; line-height: 1.4">반야심경 강해</strong>
-<span style="font-size: 15px; line-height: 1.6; color: #4A5A58">하루 한 구절, 쉽게 풀어 읽는 반야심경입니다.</span>
-</a>
-<a href="https://m.blog.naver.com/time_rich_life" target="_blank" rel="noopener" style="display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 18px; background: #FBEDE4; text-decoration: none; color: #1D2B2A">
-<span style="font-size: 13px; font-weight: 700; color: #A8441A">건강 · 추리 단편</span>
-<strong style="font-size: 20px; line-height: 1.4">아침 7시의 혈당</strong>
-<span style="font-size: 15px; line-height: 1.6; color: #4A5A58">소설로 읽는 건강 상식. 매 편 끝에 용어 풀이가 있습니다.</span>
-</a>
-</div>
-</section>
+<section id="latest" style="margin-top:-40px;background:#FFFFFF;border-radius:24px;padding:32px 24px;box-shadow:0 8px 30px rgba(29,43,42,.08)">
+<h2 style="margin:0 0 12px;font-size:28px">블로그 · 인스타 최신글</h2>
+<p style="font-size:17px;line-height:1.7;color:#4A5A58">블로그의 새 글과 인스타그램의 최신 게시물을 만나보세요. 각 채널에서 가장 최근 글을 확인할 수 있습니다.</p>
+<div class="latest-grid"><a href="https://m.blog.naver.com/time_rich_life" target="_blank" rel="noopener" style="display:flex;flex-direction:column;justify-content:center;gap:12px;min-height:110px;padding:24px;border-radius:18px;background:#E3F2EC;text-decoration:none"><strong style="font-size:21px">네이버 · 건강쉼터</strong><span style="font-size:17px">백세길잡이의 최신 건강 글</span></a><a href="https://m.blog.naver.com/moonlighting2025" target="_blank" rel="noopener" style="display:flex;flex-direction:column;justify-content:center;gap:12px;min-height:110px;padding:24px;border-radius:18px;background:#E4EEFB;text-decoration:none"><strong style="font-size:21px">네이버 · 바람이 전하는 말</strong><span style="font-size:17px">징검다리의 최신 생활 경제 글</span></a><a href="https://write0584.tistory.com/" target="_blank" rel="noopener" style="display:flex;flex-direction:column;justify-content:center;gap:12px;min-height:110px;padding:24px;border-radius:18px;background:#FDEBDD;text-decoration:none"><strong style="font-size:21px">티스토리 · write0584</strong><span style="font-size:17px">생활 경제 · 노후 준비 최신 글</span></a><a href="https://snowball-2026.tistory.com/" target="_blank" rel="noopener" style="display:flex;flex-direction:column;justify-content:center;gap:12px;min-height:110px;padding:24px;border-radius:18px;background:#E2F5F6;text-decoration:none"><strong style="font-size:21px">티스토리 · snowball-2026</strong><span style="font-size:17px">생활 정보 최신 글</span></a><a href="https://www.instagram.com/ar.chi.ve2027/" target="_blank" rel="noopener" style="display:flex;flex-direction:column;justify-content:center;gap:12px;min-height:110px;padding:24px;border-radius:18px;background:#FCE7EC;text-decoration:none"><strong style="font-size:21px">인스타그램 · 징검다리</strong><span style="font-size:17px">@ar.chi.ve2027 · 최신 게시물 보기</span></a><a href="https://www.instagram.com/moomlighting2025/" target="_blank" rel="noopener" style="display:flex;flex-direction:column;justify-content:center;gap:12px;min-height:110px;padding:24px;border-radius:18px;background:#FFF1D6;text-decoration:none"><strong style="font-size:21px">인스타그램 · 백세길잡이</strong><span style="font-size:17px">@moomlighting2025 · 최신 게시물 보기</span></a></div><p style="font-size:16px;color:#4A5A58;margin-bottom:0">인스타그램 게시물은 계정 페이지에서 열립니다. 로그인 상태에 따라 Instagram 로그인이 필요할 수 있습니다.</p></section>
 
 <section id="wp-posts" style="display: flex; flex-direction: column; gap: 20px">
 <div>
-<h2 style="margin: 0 0 8px; font-size: 28px; font-weight: 900">연재별 최신 글</h2>
-<p style="margin: 0; font-size: 16px; color: #4A5A58">「바람이 전하는 말」 워드프레스의 연재마다 가장 최근 글 한 편씩 자동으로 보입니다.</p>
+<h2 style="margin: 0 0 8px; font-size: 28px; font-weight: 900">블로그 최신글 · 워드프레스</h2>
+<p style="margin: 0; font-size: 16px; color: #4A5A58">「바람이 전하는 말」의 최근 글 6편을 날짜순으로 자동 표시합니다.</p>
 </div>
 <div id="wp-list" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
 <p style="margin: 0; font-size: 16px; color: #4A5A58">글을 불러오는 중입니다…</p>
@@ -95,10 +75,10 @@ a{color:#1D2B2A}a:hover{color:#0E5A4E}
 <script>
 (function(){
   var box=document.getElementById('wp-list');
-  var api='https://public-api.wordpress.com/rest/v1.1/sites/jingumdari.wordpress.com/posts/?number=60&fields=title,URL,date,categories,excerpt';
+  var api='https://public-api.wordpress.com/rest/v1.1/sites/jingumdari.wordpress.com/posts/?number=6&fields=title,URL,date,categories,excerpt';
   function esc(t){var d=document.createElement('div');d.innerHTML=t||'';return (d.textContent||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-  fetch(api).then(function(r){return r.json();}).then(function(data){
-    var all=(data&&data.posts)||[];var seen={};var posts=all.filter(function(p){var c=Object.keys(p.categories||{})[0]||'기타';if(seen[c])return false;seen[c]=1;return true;});
+  fetch(api).then(function(r){if(!r.ok)throw new Error("Feed unavailable");return r.json();}).then(function(data){
+    var posts=((data&&data.posts)||[]).sort(function(a,b){return new Date(b.date)-new Date(a.date);}).slice(0,6);
     if(!posts.length){box.innerHTML='<p style="margin:0;font-size:16px;color:#4A5A58">아직 올라온 글이 없습니다.</p>';return;}
     box.innerHTML=posts.map(function(p){
       var cat=Object.keys(p.categories||{})[0]||'';
@@ -132,7 +112,7 @@ a{color:#1D2B2A}a:hover{color:#0E5A4E}
   var box=document.getElementById('travel-list');
   var api='https://public-api.wordpress.com/rest/v1.1/sites/jingumdari.wordpress.com/posts/?category=travel-essay&number=3&fields=title,URL,date,excerpt,featured_image';
   function esc(t){var d=document.createElement('div');d.innerHTML=t||'';return (d.textContent||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-  fetch(api).then(function(r){return r.json();}).then(function(data){
+  fetch(api).then(function(r){if(!r.ok)throw new Error("Feed unavailable");return r.json();}).then(function(data){
     var posts=(data&&data.posts)||[]; if(!posts.length) return;
     box.innerHTML=posts.map(function(p){
       var d=new Date(p.date); var ds=d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate();
@@ -234,7 +214,7 @@ a{color:#1D2B2A}a:hover{color:#0E5A4E}
 <li>2026년에 바뀐 6가지 제도와 손익 계산</li>
 <li>가입 전 체크리스트 30문항 · 상담 질문지</li>
 </ul>
-<a href="ebooks/" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 60px; padding: 0 30px; border-radius: 30px; background: #1F6E62; color: #FFFFFF; font-weight: 700; font-size: 20px; text-decoration: none">전자책 9권 모두 보기 →</a>
+<a href="ebooks/" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 60px; padding: 0 30px; border-radius: 30px; background: #1F6E62; color: #FFFFFF; font-weight: 700; font-size: 20px; text-decoration: none">전자책 14권 모두 보기</a>
 </div>
 </section>
 
