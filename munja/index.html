@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>수상한 문자 감별사 | 징검다리</title>
 <meta name="description" content="받은 문자를 붙여 넣으면 보이스피싱·스미싱 위험을 신호등으로 알려 드리는 무료 도구입니다.">
+<link rel="manifest" href="/munja/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/munja/apple-touch-icon.png">
+<meta name="theme-color" content="#1D2B2A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="문자감별사">
 <meta property="og:type" content="website">
 <meta property="og:title" content="[수상한 문자감별사] 이 문자, 눌러도 될까요?">
 <meta property="og:description" content="받은 문자를 붙여 넣으면 보이스피싱·스미싱 위험을 신호등으로 알려 드립니다. 무료, 설치 필요 없음.">
@@ -42,6 +47,7 @@ button:focus-visible,textarea:focus-visible,a:focus-visible,label.pic:focus-with
   <h1>수상한 문자 감별사</h1>
   <p class="lead">받은 문자를 붙여 넣고 <b>검사하기</b>를 누르세요. 누가 보냈다고 하는지, 나에게 무엇을 시키는지 문자의 흐름을 따져 사기인지 판단해 드립니다.</p>
   <p class="safe">🔒 붙여 넣은 문자는 내 휴대폰 화면 안에서만 검사합니다. 어디에도 보내거나 저장하지 않습니다.</p>
+  <p class="safe"><a href="#install" style="color:inherit;font-weight:700">📲 휴대폰에 앱으로 설치하는 방법 보기</a></p>
 </header>
 
 <style>
@@ -108,6 +114,26 @@ mark{background:#ffd54a;color:#1a1300;border-radius:4px;padding:0 2px}
 .ctx b{font-size:19px}
 </style>
 <section id="result" aria-live="polite"></section>
+
+<style>
+.inst{margin-top:36px;padding:22px;border-radius:20px;background:#1D2B2A;color:#fff}
+.inst h2{color:#fff}
+.inst p,.inst li{color:#E3ECEA}
+.inst ol{margin:0 0 6px;padding-left:1.3em}.inst li{margin-bottom:6px}
+.inst b{color:#F2B544}
+#installBtn{display:none;width:100%;margin:6px 0 16px;background:#F2B544;color:#1D2B2A;border:0;font-size:22px;font-weight:900}
+.inst .done{display:none;font-weight:700;color:#F2B544}
+</style>
+<section class="inst" id="install">
+  <h2>휴대폰에 앱으로 설치하기</h2>
+  <p>한 번 설치해 두면 홈 화면 아이콘을 눌러 바로 열 수 있고, 인터넷이 잘 안 될 때도 쓸 수 있습니다. 무료이며 개인정보를 묻지 않습니다.</p>
+  <button id="installBtn" type="button">📲 지금 설치하기</button>
+  <p class="done" id="installed">✓ 이미 앱으로 설치되어 있어요.</p>
+  <p><b>갤럭시 등 안드로이드</b></p>
+  <ol><li>크롬 또는 삼성 인터넷으로 이 화면을 엽니다.</li><li>오른쪽 위(삼성 인터넷은 아래) <b>메뉴(⋮ 또는 ≡)</b>를 누릅니다.</li><li><b>'앱 설치'</b> 또는 <b>'홈 화면에 추가'</b>를 누릅니다.</li></ol>
+  <p><b>아이폰</b></p>
+  <ol><li>사파리로 이 화면을 엽니다.</li><li>아래쪽 <b>공유 버튼(□↑)</b>을 누릅니다.</li><li><b>'홈 화면에 추가'</b>를 누릅니다.</li></ol>
+</section>
 
 <style>
 .todo{margin-top:36px;padding:22px;border-radius:20px;background:var(--card)}
@@ -284,6 +310,13 @@ function clearPic(){imgBlob=null;$('pic').value='';$('thumb').style.display='non
 $('pic').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;imgBlob=f;$('thumbImg').src=URL.createObjectURL(f);$('thumb').style.display='flex'});
 $('picDel').addEventListener('click',clearPic);
 $('check').addEventListener('click',run);
+let deferred=null;
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+if(standalone()){$('installed').style.display='block'}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!standalone())$('installBtn').style.display='block'});
+$('installBtn').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(err){}deferred=null;$('installBtn').style.display='none'});
+window.addEventListener('appinstalled',()=>{$('installBtn').style.display='none';$('installed').style.display='block'});
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('/munja/sw.js',{scope:'/munja/'}).catch(()=>{})}
 $('clear').addEventListener('click',()=>{$('msg').value='';clearPic();$('result').innerHTML='';$('msg').focus()});
 document.querySelectorAll('[data-ex]').forEach(b=>b.addEventListener('click',()=>{clearPic();$('msg').value=EX[+b.dataset.ex];run()}));
 }
