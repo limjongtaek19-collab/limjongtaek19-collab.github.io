@@ -51,6 +51,22 @@ button:focus-visible,textarea:focus-visible,a:focus-visible,label.pic:focus-with
 </header>
 
 <style>
+.ai{margin-top:22px;padding:20px;border-radius:20px;border:3px solid #1F6E62;background:light-dark(#E8F3F0,#16302b)}
+.ai h2{margin:0 0 8px;font-size:23px}
+.ai p{font-size:17px;margin:0 0 10px}
+.ai ul{margin:0 0 14px;padding-left:1.2em;font-size:17px}
+.aibtn{display:flex;align-items:center;justify-content:center;min-height:60px;padding:0 20px;border-radius:14px;background:#1F6E62;color:#fff;font-size:20px;font-weight:900;text-decoration:none;text-align:center}
+.ai small{display:block;margin-top:10px;font-size:15px;color:var(--sub)}
+</style>
+<section class="ai" id="ai">
+  <h2>🤖 더 정확하게: AI 감별사</h2>
+  <p>이 화면은 정해 둔 표현을 찾아 판단하는 <b>기본 감별</b>입니다. 문장의 속뜻과 앞뒤 흐름까지 읽는 <b>AI 감별</b>은 Claude(클로드)에서 열립니다.</p>
+  <ul><li>처음 보는 수법이나 말을 돌려 쓴 문자도 판단합니다.</li><li>문자 화면을 캡처한 사진으로도 검사할 수 있습니다.</li><li><b>Claude 계정으로 로그인해야 쓸 수 있습니다.</b> 계정이 없으면 claude.ai에서 가입한 뒤 이용해 주세요.</li></ul>
+  <a class="aibtn" href="https://claude.ai/artifact/LHqkYm1HwfKK1CXv5kSpkk" target="_blank" rel="noopener">AI 감별사 열기 →</a>
+  <small>Claude 계정이 없거나 인터넷이 약하면 아래 기본 감별을 그대로 쓰시면 됩니다.</small>
+</section>
+
+<style>
 .box{margin-top:20px}
 textarea{width:100%;min-height:190px;font:20px/1.6 "Noto Sans KR",system-ui,sans-serif;padding:16px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);resize:vertical}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
@@ -257,7 +273,7 @@ async function run(){
   const txt=$('msg').value.trim(),box=$('result');
   if(!txt&&!imgBlob){box.innerHTML='<p style="font-size:20px;font-weight:700">먼저 문자 내용을 붙여 넣거나 사진을 올려 주세요.</p>';return}
   const loc=rules(txt);
-  if(!sample){render(txt,loc,null,'누가 보냈다고 하는지와 무엇을 시키는지를 함께 따져 판단했어요.');return}
+  if(!sample){render(txt,loc,null,'기본 감별 결과입니다. 애매하면 위쪽 AI 감별사(Claude 필요)에서 한 번 더 확인해 보세요.');return}
   busy=true;$('check').disabled=true;$('check').textContent='살펴보는 중…';
   box.innerHTML='<div class="wait"><div class="spin"></div><span>AI가 문자의 앞뒤 흐름을 읽고 있어요. 10초쯤 걸려요.</span></div>';
   box.scrollIntoView({behavior:'smooth',block:'start'});
