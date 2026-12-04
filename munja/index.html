@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수상한 문자 감별사 | 징검다리</title>
+<meta name="description" content="받은 문자를 붙여 넣으면 보이스피싱·스미싱 위험을 신호등으로 알려 드리는 무료 도구입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 차분하고 믿음직한 안내원, 큰 글씨, 겁주지 않되 분명하게
+   IDEA: 은행 창구의 '위조지폐 감별기' — 넣으면 신호등이 켜진다
+   PICTURE: 문자 입력창 + 크게 켜지는 신호등 판정
+   COLOUR and TYPE: 흰 바탕, 진한 먹색 글씨, 신호 빨강·노랑·초록 / Noto Sans KR 900
+   LAYOUT: 한 줄 세로 흐름 — 제목, 입력, 판정, 이유, 대처법 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--card:light-dark(#f4f5f7,#1c1f24);--ink:light-dark(#16181c,#f1f2f4);--sub:light-dark(#4a4f57,#b6bbc3);--line:light-dark(#d9dce1,#343941);--red:#d62828;--yel:#f2a900;--grn:#1f9d55;--btn:light-dark(#16181c,#f1f2f4);--btnInk:light-dark(#fff,#121417)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px) 48px}
+h1{font-size:clamp(32px,7vw,46px);line-height:1.1;font-weight:900;margin:0 0 8px;text-wrap:balance}
+h2{font-size:24px;line-height:1.3;margin:0 0 12px}
+p{margin:0 0 12px}
+button{font:inherit;min-height:60px;border-radius:14px;cursor:pointer}
+button:focus-visible,textarea:focus-visible,a:focus-visible,label.pic:focus-within{outline:3px solid var(--yel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.lead{color:var(--sub);font-size:19px}
+.safe{font-size:16px;color:var(--sub);margin-top:4px}
+</style>
+<header>
+  <h1>수상한 문자 감별사</h1>
+  <p class="lead">받은 문자를 붙여 넣고 <b>검사하기</b>를 누르세요. 누가 보냈다고 하는지, 나에게 무엇을 시키는지 문자의 흐름을 따져 사기인지 판단해 드립니다.</p>
+  <p class="safe">🔒 붙여 넣은 문자는 내 휴대폰 화면 안에서만 검사합니다. 어디에도 보내거나 저장하지 않습니다.</p>
+</header>
+
+<style>
+.box{margin-top:20px}
+textarea{width:100%;min-height:190px;font:20px/1.6 "Noto Sans KR",system-ui,sans-serif;padding:16px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.go{flex:1 1 220px;background:var(--btn);color:var(--btnInk);border:0;font-size:22px;font-weight:900}
+.go:disabled{opacity:.55;cursor:wait}
+.ghost{flex:0 1 auto;padding:0 20px;background:transparent;color:var(--ink);border:2px solid var(--line)}
+.pic{display:flex;align-items:center;gap:10px;margin-top:12px;min-height:60px;padding:8px 16px;border:2px dashed var(--line);border-radius:14px;cursor:pointer;font-weight:700}
+.pic input{position:absolute;opacity:0;width:1px;height:1px}
+.thumb{display:none;align-items:center;gap:12px;margin-top:10px;font-size:16px;color:var(--sub)}
+.thumb img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.thumb button{min-height:44px;font-size:16px;padding:0 14px;background:transparent;color:var(--ink);border:1px solid var(--line)}
+.ex{margin-top:16px;font-size:16px;color:var(--sub)}
+.ex button{min-height:44px;font-size:16px;padding:0 14px;margin:6px 6px 0 0;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+</style>
+<section class="box">
+  <label for="msg" style="font-weight:700">받은 문자 내용</label>
+  <textarea id="msg" placeholder="여기에 문자를 길게 눌러 '붙여넣기' 하세요"></textarea>
+  <label class="pic" id="picLabel" style="display:none">📷 문자 화면 사진(캡처)으로 검사하기<input type="file" id="pic" accept="image/*"></label>
+  <div class="thumb" id="thumb"><img id="thumbImg" alt="올린 사진"><span>사진을 올렸어요</span><button type="button" id="picDel">사진 빼기</button></div>
+  <div class="row">
+    <button class="go" id="check" type="button">검사하기</button>
+    <button class="ghost" id="clear" type="button">지우기</button>
+  </div>
+  <div class="ex">예시 문자로 시험해 보기 (지어낸 예시입니다)<br>
+    <button type="button" data-ex="0">택배 사칭</button><button type="button" data-ex="1">자녀 사칭</button><button type="button" data-ex="2">검찰 사칭</button><button type="button" data-ex="3">진짜 은행 안내</button><button type="button" data-ex="4">모임 안내</button>
+  </div>
+</section>
+
+<style>
+#result{margin-top:28px}
+.wait{display:flex;align-items:center;gap:14px;padding:20px;border-radius:20px;background:var(--card);font-size:20px;font-weight:700}
+.spin{flex:none;width:34px;height:34px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--ink);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.verdict{display:flex;gap:18px;align-items:center;padding:20px;border-radius:20px;color:#fff}
+.verdict.r{background:var(--red)}.verdict.y{background:var(--yel);color:#1a1300}.verdict.g{background:var(--grn)}
+.lamp{flex:none;width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.28);box-shadow:inset 0 -6px 0 rgba(0,0,0,.15),0 0 0 6px rgba(255,255,255,.18);display:grid;place-items:center;font-size:40px;font-weight:900;animation:pop .4s ease-out}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.vt{font-size:clamp(28px,6vw,38px);font-weight:900;line-height:1.15}
+.vs{font-size:18px;margin-top:4px}
+.kind{display:inline-block;margin-top:16px;padding:6px 14px;border-radius:999px;background:var(--card);font-weight:700;font-size:17px}
+.story{margin-top:14px;font-size:19px}
+.meter{height:14px;border-radius:7px;background:var(--line);margin:16px 0 4px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:7px}
+.ml{display:flex;justify-content:space-between;font-size:14px;color:var(--sub)}
+.sigs{list-style:none;padding:0;margin:0}
+.sigs li{border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.sigs b{display:block;font-size:20px}
+.sigs span{color:var(--sub);font-size:17px}
+.sigs q{display:block;margin-top:6px;font-size:16px;quotes:"“" "”"}
+.sigs q mark{font-size:16px}
+.do{margin:0;padding-left:1.3em}.do li{margin-bottom:8px}
+.verify{margin-top:12px;padding:14px 16px;border-radius:16px;border:2px solid var(--grn)}
+.quote{padding:16px;border-radius:16px;background:var(--card);white-space:pre-wrap;overflow-wrap:anywhere;font-size:18px}
+mark{background:#ffd54a;color:#1a1300;border-radius:4px;padding:0 2px}
+.note{font-size:15px;color:var(--sub);margin-top:12px}
+.share{margin-top:18px;width:100%;background:transparent;color:var(--ink);border:2px solid var(--ink);font-weight:700}
+#result h2{margin-top:24px}
+.ctx{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:18px}
+.ctx div{border:2px solid var(--line);border-radius:16px;padding:12px 16px}
+.ctx span{display:block;font-size:15px;color:var(--sub)}
+.ctx b{font-size:19px}
+</style>
+<section id="result" aria-live="polite"></section>
+
+<style>
+.todo{margin-top:36px;padding:22px;border-radius:20px;background:var(--card)}
+.todo ol{margin:0;padding-left:1.3em}
+.todo li{margin-bottom:10px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:16px}
+.num{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:14px}
+.num strong{display:block;font-size:30px;font-weight:900;line-height:1.1;white-space:nowrap}
+.num span{font-size:16px;color:var(--sub)}
+</style>
+<section class="todo">
+  <h2>수상한 문자를 받았다면</h2>
+  <ol>
+    <li>문자 속 <b>링크는 누르지 마세요.</b> 앱 설치도 하지 마세요.</li>
+    <li>문자에 적힌 번호로 전화하지 말고, <b>공식 번호로 직접</b> 확인하세요.</li>
+    <li>가족이라며 돈을 부탁하면, <b>원래 번호로 전화해서</b> 목소리로 확인하세요.</li>
+    <li>이미 돈을 보냈다면 <b>바로 112나 거래 은행</b>에 지급정지를 요청하세요.</li>
+  </ol>
+  <div class="nums">
+    <div class="num"><strong>112</strong><span>경찰 — 피해 신고·지급정지</span></div>
+    <div class="num"><strong>1332</strong><span>금융감독원 — 금융사기 상담</span></div>
+    <div class="num"><strong>118</strong><span>한국인터넷진흥원 — 스미싱 신고</span></div>
+  </div>
+</section>
+
+<style>
+footer{margin-top:32px;font-size:16px;color:var(--sub);border-top:1px solid var(--line);padding-top:18px}
+footer a{color:var(--ink);font-weight:700}
+</style>
+<footer>
+  <p>이 감별사는 흔한 사기 수법과 문장의 흐름으로 위험 신호를 찾아 주는 <b>참고용 도구</b>입니다. 틀릴 수 있으니, 돈이나 개인정보를 요구하면 '안전'으로 나와도 꼭 한 번 더 확인하세요.</p>
+  <p>시니어를 노리는 사기 예방 이야기는 징검다리 블로그 「바람이 전하는 말」에서 연재합니다.<br><a href="https://m.blog.naver.com/moonlighting2025" target="_blank" rel="noopener">블로그 보러 가기 →</a><br><a href="/">징검다리 홈페이지로 →</a></p>
+</footer>
+</div>
+
+<script>
+{
+const R=[
+ {k:'family',g:'who',n:'가족·지인 사칭',t:'가족을 사칭하는 말투예요',w:'"엄마, 폰 고장 났어" 같은 문자는 대표적인 자녀 사칭 수법입니다.',s:30,p:[/(엄마|아빠|어머니|아버지)[^\n]{0,30}(폰|핸드폰|휴대폰|액정|고장|깨졌|수리|임시)/g,/(폰|액정)[^\n]{0,10}(고장|깨져|깨졌|수리)/g,/(임시\s?번호|친구\s?폰|이 번호로\s?(문자|연락))/g]},
+ {k:'gov',g:'who',n:'수사기관·금융당국 사칭',t:'수사기관·금융기관을 사칭해요',w:'검찰·경찰·금감원은 문자나 전화로 돈이나 개인정보를 요구하지 않습니다.',s:25,p:[/(검찰|검사실|수사관|금융감독원|금감원|법원|사이버수사대|국세청)/g]},
+ {k:'parcel',g:'who',n:'택배 사칭',t:'택배·배송 문제를 핑계로 해요',w:'"주소 불일치로 배송 보류" 같은 문자는 가장 흔한 스미싱입니다.',s:20,p:[/(택배|배송|운송장|우체국|물품)[^\n]{0,25}(보류|불가|실패|주소|반송|미수령|재배송)/g,/(주소지?\s?(불일치|오류|불명))/g]},
+ {k:'pay',g:'who',n:'가짜 결제 알림',t:'가짜 결제·승인 알림 같아요',w:'"해외 결제 승인, 본인 아니면 연락"은 전화를 걸게 만드는 미끼입니다.',s:20,p:[/((해외|국외)\s?(결제|승인))/g,/(본인이?\s?아닐\s?(경우|시))/g]},
+ {k:'event',g:'who',n:'부고·청첩장 사칭',t:'부고·청첩장·초대장 형식이에요',w:'지인 행사처럼 꾸며 링크를 누르게 하는 수법이 늘고 있습니다.',s:15,p:[/(부고|청첩장|모바일\s?초대장|돌잔치)/g]},
+ {k:'refund',g:'who',n:'환급금·지원금 미끼',t:'환급금·지원금을 준다고 해요',w:'정부 환급·지원금은 문자 링크로 신청받지 않습니다. 공식 앱이나 누리집에서 확인하세요.',s:15,p:[/(환급금|미환급|지원금\s?(신청|지급|대상)|건강보험\s?환급|과태료|범칙금)/g]},
+ {k:'loan',g:'who',n:'대출·투자 미끼',t:'대출·투자 수익을 미끼로 해요',w:'저금리 대출 갈아타기, 원금 보장 고수익은 대부분 사기입니다.',s:20,p:[/(저금리|대환\s?대출|정부\s?지원\s?대출|서민\s?대출|원금\s?보장|수익\s?보장|고수익|리딩방|급등주|무료\s?추천주)/g]},
+ {k:'intl',g:'who',n:'국제발신',t:'국제발신 문자예요',w:'국내 기관인 척하면서 해외에서 보낸 문자는 의심해야 합니다.',s:10,p:[/(국제\s?발신|국외\s?발신)/g]},
+ {k:'link',g:'act',n:'링크 누르기',t:'링크를 눌러 보게 해요',w:'사기 문자의 대부분은 링크로 가짜 사이트나 악성 앱에 연결합니다.',s:25,p:[/(https?:\/\/|www\.)[^\s]+/gi,/\b[a-z0-9-]+\.(?:co\.kr|or\.kr|com|net|kr|me|ly|xyz|top|cc|io|info|shop|site|link|click)(?:\/[^\s]*)?/gi]},
+ {k:'short',g:'act',n:'단축 주소',t:'단축 주소를 썼어요',w:'진짜 주소를 숨기려고 짧게 줄인 링크를 자주 씁니다.',s:15,p:[/(bit\.ly|me2\.kr|han\.gl|vo\.la|t\.ly|url\.kr|tinyurl|goo\.gl|c11\.kr|buly\.kr|zrr\.kr|vvd\.bz)/gi]},
+ {k:'app',g:'act',n:'앱 설치',t:'앱 설치나 원격 조종을 시켜요',w:'모르는 앱을 깔면 휴대폰 정보가 통째로 빠져나갈 수 있습니다.',s:30,p:[/(앱\s?(설치|다운)|어플\s?(설치|다운)|apk|원격|팀뷰어|애니데스크|보안\s?프로그램\s?설치)/gi]},
+ {k:'money',g:'act',n:'송금·상품권',t:'돈을 보내거나 결제해 달라고 해요',w:'문자로 송금·상품권 구매를 부탁하면 일단 멈추고 직접 확인하세요.',s:30,p:[/(송금|이체해|입금해|계좌\s?번호|보내\s?줘|보내줄래|상품권|기프트\s?카드|구글\s?카드|대신\s?결제|결제\s?좀|돈\s?좀)/g]},
+ {k:'info',g:'act',n:'개인정보·인증번호',t:'개인정보나 인증번호를 달라고 해요',w:'주민번호·비밀번호·인증번호·신분증 사진은 누구에게도 알려주면 안 됩니다.',s:30,p:[/(주민\s?(등록)?\s?번호|비밀\s?번호|인증\s?번호|OTP|카드\s?번호|신분증|보안\s?카드|공인\s?인증서)/gi]},
+ {k:'call',g:'act',n:'전화 걸기',t:'적힌 번호로 전화하게 해요',w:'문자에 적힌 번호는 사기꾼에게 연결될 수 있어요. 공식 번호로 직접 거세요.',s:15,p:[/((0\d{1,2}|1[5-9]\d{2})[-\s.]?\d{3,4}[-\s.]?\d{4})[^\n]{0,15}(연락|전화|문의|상담)/g,/(연락|전화|문의|상담)[^\n]{0,15}((0\d{1,2}|1[5-9]\d{2})[-\s.]?\d{3,4}[-\s.]?\d{4})/g,/(연락\s?바랍니다|연락\s?주세요|전화\s?주세요)/g]},
+ {k:'crime',g:'push',n:'범죄 연루 겁주기',t:'범죄 연루·계좌 문제로 겁을 줘요',w:'"명의가 도용됐다", "계좌가 범죄에 쓰였다"는 겁주기는 사기의 전형입니다.',s:20,p:[/(명의\s?도용|범죄에?\s?연루|대포통장|계좌\s?(동결|정지)|사건\s?번호|출석\s?요구|구속)/g]},
+ {k:'rush',g:'push',n:'급하게 재촉',t:'급하게 서두르라고 재촉해요',w:'생각할 틈을 주지 않는 것이 사기꾼의 기술입니다. 급할수록 천천히.',s:10,p:[/(오늘\s?중|즉시|지금\s?바로|당장|빨리|24시간\s?(내|이내)|기한\s?내|미납\s?시|불이익|법적\s?조치|정지\s?예정|급해|급하게|불응\s?시)/g]}
+];
+const EX=[
+ '[Web발신]\nCJ대한통운 고객님 택배가 주소지 불일치로 배송 보류 중입니다. 오늘 중 주소 확인 바랍니다.\nhttp://bit.ly/3xYz9k',
+ '엄마 나 폰 액정 깨져서 수리 맡겼어. 이 번호로 문자해. 급하게 문화상품권 좀 사줄 수 있어? 인증번호 오면 알려줘',
+ '서울중앙지검 수사관입니다. 고객님 명의가 도용되어 대포통장이 개설되었습니다. 즉시 아래 보안 앱 설치 후 연락 바랍니다. 불응 시 법적 조치 예정',
+ '[Web발신]\n[OO은행] 고객님, 최근 보이스피싱 피해가 늘고 있습니다. 은행은 문자로 링크를 보내거나 비밀번호·인증번호를 묻지 않습니다. 의심되면 112로 신고하세요.',
+ '안녕하세요, 이번 주 토요일 둘레길 모임은 오전 10시 수원화성 장안문 앞에서 만납니다. 편한 신발 신고 오세요.'
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let sample=null,imgBlob=null,last='',busy=false;
+(window.claude&&claude.use?claude.use("sample"):Promise.resolve(null)).then(s=>{sample=s;if(!s)$('picLabel').style.display='none'}).catch(()=>{$('picLabel').style.display='none'});
+
+const WARN=/(않습니다|않아요|않으니|마세요|마십시오|말아\s?주세요|주의하세요|조심하세요|유의하세요|유의\s?바랍니다|예방|사칭\s?(문자|전화)?\s?(에\s?)?주의|피해\s?(예방|주의)|신고하세요|신고해\s?주세요|절대\s)/;
+function sentences(txt){const out=[];const re=/[^.!?。\n]+[.!?。]*/g;let m;while((m=re.exec(txt)))out.push([m.index,m.index+m[0].length,WARN.test(m[0])]);return out}
+function rules(txt){
+  const sen=sentences(txt),inWarn=i=>sen.some(s=>s[2]&&i>=s[0]&&i<s[1]);
+  const hits=[],ranges=[];let score=0,skipped=0;
+  for(const r of R){let f=false,sk=false;
+    for(const re of r.p){re.lastIndex=0;let m;while((m=re.exec(txt))){if(!m[0].length){re.lastIndex++;continue}if(inWarn(m.index)){sk=true;continue}f=true;ranges.push([m.index,m.index+m[0].length])}}
+    if(f){hits.push(r);score+=r.s}else if(sk)skipped++}
+  const has=k=>hits.some(h=>h.k===k),act=hits.filter(h=>h.g==='act'),who=hits.filter(h=>h.g==='who');
+  if(has('link')&&(has('parcel')||has('gov')||has('pay')||has('event')||has('refund')))score+=15;
+  if(has('family')&&(has('money')||has('info')||has('app')))score+=25;
+  if(has('gov')&&(has('app')||has('money')||has('info')))score+=20;
+  if(has('pay')&&has('call'))score+=20;
+  if(who.length&&act.length)score+=10;
+  const noAct=!act.length;
+  if(noAct)score=Math.min(score,15);
+  return {hits,ranges,score:Math.min(100,score),skipped,noAct,who,act,push:hits.filter(h=>h.g==='push')};
+}
+function mark(txt,ranges){
+  ranges=ranges.filter(r=>r[1]>r[0]).sort((a,b)=>a[0]-b[0]);const mg=[];
+  for(const r of ranges){const l=mg[mg.length-1];if(l&&r[0]<=l[1])l[1]=Math.max(l[1],r[1]);else mg.push([...r])}
+  let out='',i=0;for(const [a,b] of mg){out+=esc(txt.slice(i,a))+'<mark>'+esc(txt.slice(a,b))+'</mark>';i=b}
+  return out+esc(txt.slice(i));
+}
+function quoteRanges(txt,quotes){const out=[];for(const q of quotes){const s=String(q||'').trim();if(s.length<2)continue;let i=txt.indexOf(s);while(i>=0){out.push([i,i+s.length]);i=txt.indexOf(s,i+s.length)}}return out}
+function level(v,score){const n=String(v||'');if(n.includes('위험'))return 'r';if(n.includes('주의'))return 'y';if(n.includes('안전'))return 'g';return score>=50?'r':score>=20?'y':'g'}
+const LV={r:['!','사기일 가능성이 높아요','링크를 누르거나 답장·송금하지 마세요.','var(--red)'],y:['?','조심하세요','의심스러운 부분이 있어요. 공식 번호로 먼저 확인하세요.','var(--yel)'],g:['✓','큰 위험 신호는 없어요','그래도 돈이나 개인정보를 요구하면 꼭 확인하세요.','var(--grn)']};
+
+function prompt(txt,hint){
+  return `당신은 한국의 보이스피싱·스미싱 예방 전문가입니다. 60~80대 어르신이 받은 문자(또는 문자 화면 사진)를 보고, 낱말 하나하나가 아니라 문자 전체의 흐름과 문맥으로 사기 여부를 판단하세요.
+
+판단할 때 볼 것:
+- 누가 보냈다고 하는지, 그 사람이나 기관이 원래 이런 방식(문자·링크·앱 설치)으로 연락하는지
+- 결국 받는 사람에게 무엇을 하게 만드는지(링크 누르기, 전화 걸기, 앱 설치, 송금, 상품권, 인증번호·개인정보 알려주기)
+- 겁주기·서두르기·비밀 유지 요구, 평소와 다른 번호, 어색한 말투, 국제발신
+- 정상 문자도 많습니다. 은행·관공서의 '조심하세요' 안내, 진짜 결제 알림(링크·전화 유도 없음), 지인의 평범한 약속 문자는 '안전'으로 판단하고, 낱말만 보고 겁주지 마세요.
+- 확신이 없으면 '주의'로 하고 확인 방법을 알려 주세요.
+
+참고: 단순 낱말 검사기가 찾은 신호는 [${hint||'없음'}]입니다. 틀릴 수 있으니 참고만 하세요.
+
+받은 문자:
+"""
+${txt||'(사진으로 첨부)'}
+"""
+
+아래 JSON 한 개만 답하세요. 설명은 어르신이 읽기 쉬운 짧은 존댓말로.
+{"verdict":"위험|주의|안전","score":0~100 숫자(사기 가능성),"type":"수법 이름(예: 택배 사칭 스미싱, 자녀 사칭, 검찰 사칭, 정상 안내 문자)","summary":"이 문자가 무엇을 노리는지 또는 왜 안전한지 2문장","reasons":[{"title":"짧은 제목","explain":"왜 그런지 1~2문장","quote":"문자에서 그대로 옮긴 짧은 부분(없으면 빈 문자열)"}],"todo":["지금 할 일 1~3개"],"verify":"진짜인지 확인하는 구체적 방법 1문장","text":"사진이면 사진 속 문자 내용, 아니면 빈 문자열"}
+reasons는 1~4개.`;
+}
+function parse(t){t=String(t||'');const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw new Error('형식');return JSON.parse(t.slice(a,b+1))}
+
+async function run(){
+  if(busy)return;
+  const txt=$('msg').value.trim(),box=$('result');
+  if(!txt&&!imgBlob){box.innerHTML='<p style="font-size:20px;font-weight:700">먼저 문자 내용을 붙여 넣거나 사진을 올려 주세요.</p>';return}
+  const loc=rules(txt);
+  if(!sample){render(txt,loc,null,'누가 보냈다고 하는지와 무엇을 시키는지를 함께 따져 판단했어요.');return}
+  busy=true;$('check').disabled=true;$('check').textContent='살펴보는 중…';
+  box.innerHTML='<div class="wait"><div class="spin"></div><span>AI가 문자의 앞뒤 흐름을 읽고 있어요. 10초쯤 걸려요.</span></div>';
+  box.scrollIntoView({behavior:'smooth',block:'start'});
+  try{
+    const opts={modelTier:'default'};
+    if(imgBlob){const lim=await sample.limits();if(lim&&lim.images)opts.images=[imgBlob]}
+    const res=await sample(prompt(txt,loc.hits.map(h=>h.t).join(', ')),opts);
+    render(txt,loc,parse(res.text),'');
+  }catch(e){
+    const why=e&&e.code==='rate_limited'?'잠시 사용이 많아':e&&e.code==='not_granted'?'AI 사용이 허락되지 않아':'AI 판단을 받지 못해';
+    render(txt,loc,null,why+' 기본 문맥 검사 결과를 보여 드려요.');
+  }finally{busy=false;$('check').disabled=false;$('check').textContent='검사하기'}
+}
+
+function render(txt,loc,ai,note){
+  const box=$('result');
+  const src=(txt||(ai&&ai.text)||'').trim();
+  let lv,score,html='';
+  if(ai){
+    score=Math.max(0,Math.min(100,Math.round(+ai.score||0)));
+    lv=level(ai.verdict,score);
+    const rs=Array.isArray(ai.reasons)?ai.reasons.slice(0,4):[];
+    const td=Array.isArray(ai.todo)?ai.todo.slice(0,3):[];
+    html+=`${ai.type?`<span class="kind">${esc(ai.type)}</span>`:''}<p class="story">${esc(ai.summary)}</p>`;
+    if(rs.length)html+=`<h2>${lv==='g'?'이렇게 판단했어요':'이런 점이 수상해요'}</h2><ul class="sigs">${rs.map(r=>`<li><b>${esc(r.title)}</b><span>${esc(r.explain)}</span>${r.quote?`<q><mark>${esc(r.quote)}</mark></q>`:''}</li>`).join('')}</ul>`;
+    if(td.length)html+=`<h2>지금 이렇게 하세요</h2><ol class="do">${td.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`;
+    if(ai.verify)html+=`<div class="verify"><b>진짜인지 확인하는 법</b><br>${esc(ai.verify)}</div>`;
+    if(src)html+=`<h2>문자에서 걸린 부분</h2><div class="quote">${mark(src,quoteRanges(src,rs.map(r=>r.quote)))}</div>`;
+    last=`[수상한 문자 감별사] ${LV[lv][1]} (위험도 ${score}점)\n${ai.type?'수법: '+ai.type+'\n':''}${ai.summary||''}\n\n받은 문자:\n${src}`;
+  }else{
+    score=loc.score;lv=level('',score);
+    const nm=a=>a.length?a.map(h=>h.n).join(', '):'';
+    html+=`<div class="ctx"><div><span>누구라고 하나요</span><b>${esc(nm(loc.who)||'특별히 사칭하는 곳 없음')}</b></div><div><span>무엇을 시키나요</span><b>${esc(nm(loc.act)||'요구하는 행동 없음')}</b></div>${loc.push.length?`<div><span>어떻게 압박하나요</span><b>${esc(nm(loc.push))}</b></div>`:''}</div>`;
+    if(loc.noAct&&loc.hits.length)html+=`<p class="story">수상한 말이 조금 있지만, 링크·송금·인증번호 같은 <b>행동을 요구하지 않아서</b> 위험도를 낮게 봤어요.</p>`;
+    if(loc.skipped)html+=`<p class="story">"~하지 않습니다", "주의하세요" 같은 <b>경고·안내 문장</b>에 나온 말은 위험 신호에서 뺐어요.</p>`;
+    if(loc.hits.length)html+=`<h2>찾은 위험 신호 ${loc.hits.length}가지</h2><ul class="sigs">${loc.hits.map(h=>`<li><b>${esc(h.t)}</b><span>${esc(h.w)}</span></li>`).join('')}</ul><h2>문자에서 걸린 부분</h2><div class="quote">${mark(src,loc.ranges)}</div>`;
+    last=`[수상한 문자 감별사] ${LV[lv][1]} (위험도 ${score}점)\n`+(loc.hits.length?'찾은 신호: '+loc.hits.map(h=>h.t).join(', ')+'\n':'')+'\n받은 문자:\n'+src;
+  }
+  const [icon,title,sub,color]=LV[lv];
+  box.innerHTML=`<div class="verdict ${lv}"><div class="lamp">${icon}</div><div><div class="vt">${title}</div><div class="vs">${sub}</div></div></div>
+  <div class="meter"><i style="width:${Math.max(4,score)}%;background:${color}"></i></div>
+  <div class="ml"><span>안전</span><span>위험도 ${score}점</span><span>위험</span></div>
+  ${html}${note?`<p class="note">${esc(note)}</p>`:`<p class="note">AI가 문맥을 읽고 판단한 결과입니다. AI도 틀릴 수 있어요.</p>`}
+  <button class="share" id="share" type="button">결과 복사해서 가족에게 물어보기</button>`;
+  $('share').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(last);e.target.textContent='복사했어요! 카톡에 붙여 넣으세요'}catch(err){e.target.textContent='복사가 안 돼요. 화면을 캡처해 보내 주세요'}});
+  box.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function clearPic(){imgBlob=null;$('pic').value='';$('thumb').style.display='none';const u=$('thumbImg').src;if(u.startsWith('blob:'))URL.revokeObjectURL(u);$('thumbImg').removeAttribute('src')}
+$('pic').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;imgBlob=f;$('thumbImg').src=URL.createObjectURL(f);$('thumb').style.display='flex'});
+$('picDel').addEventListener('click',clearPic);
+$('check').addEventListener('click',run);
+$('clear').addEventListener('click',()=>{$('msg').value='';clearPic();$('result').innerHTML='';$('msg').focus()});
+document.querySelectorAll('[data-ex]').forEach(b=>b.addEventListener('click',()=>{clearPic();$('msg').value=EX[+b.dataset.ex];run()}));
+}
+</script>
+</body>
+</html>
