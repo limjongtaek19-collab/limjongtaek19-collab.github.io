@@ -30,6 +30,7 @@ p{margin:0 0 12px}.sub{font-size:16px;color:#4A5A58}
 <h1>클로드 감별사로 이동하고 있어요…</h1>
 <p>화면이 바뀌지 않으면 아래 버튼을 눌러 주세요.</p>
 <a class="btn" id="go" href="https://claude.ai/artifact/LHqkYm1HwfKK1CXv5kSpkk">수상한 문자 감별사 열기 (클로드)</a>
+<a class="btn alt" id="web" style="display:none" href="https://claude.ai/artifact/LHqkYm1HwfKK1CXv5kSpkk">인터넷 창으로 열기</a>
 <p class="sub">감별사는 AI 클로드(Claude) 안에서 열리며, 클로드 계정 로그인이 필요합니다. 클로드는 무료로 가입할 수 있어요.</p>
 <p style="margin-top:20px"><b>클로드가 없으신가요?</b></p>
 <a class="btn alt" href="https://play.google.com/store/apps/details?id=com.anthropic.claude" target="_blank" rel="noopener">▶ 플레이스토어에서 받기 (갤럭시)</a>
@@ -39,11 +40,16 @@ p{margin:0 0 12px}.sub{font-size:16px;color:#4A5A58}
 <script>
 (function(){
   var url=document.getElementById('go').href, ua=navigator.userAgent;
-  var inApp=/NAVER|KAKAOTALK|Instagram|FBAN|FBAV|Line\//i.test(ua), android=/Android/i.test(ua);
-  if(inApp){
-    document.getElementById('inapp').style.display='block';
-    if(android){location.href='intent://'+url.replace(/^https:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(url)+';end';return}
+  var android=/Android/i.test(ua), inApp=/NAVER|KAKAOTALK|Instagram|FBAN|FBAV|Line\//i.test(ua);
+  var appIntent='intent://'+url.replace(/^https:\/\//,'')+'#Intent;scheme=https;package=com.anthropic.claude;S.browser_fallback_url='+encodeURIComponent(url)+';end';
+  if(android){
+    var b=document.getElementById('go');b.href=appIntent;b.textContent='Claude 앱으로 열기';
+    document.getElementById('web').style.display='flex';
+    location.href=appIntent;
+    if(inApp)document.getElementById('inapp').style.display='block';
+    return;
   }
+  if(inApp)document.getElementById('inapp').style.display='block';
   location.replace(url);
 })();
 </script>
