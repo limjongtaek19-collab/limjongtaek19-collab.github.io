@@ -43,6 +43,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset
 <style>
 .date{display:inline-block;padding:6px 16px;border-radius:999px;background:var(--deep);color:#fff;font-weight:700;font-size:18px;margin-bottom:14px}
 .lead{color:var(--sub)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.tabs a{display:flex;align-items:center;justify-content:center;min-height:60px;border-radius:14px;background:var(--deep);color:#fff;font-weight:900;font-size:19px;text-decoration:none}.tabs a+a{background:var(--yel);color:var(--deep)}
 .ilji{display:inline-block;padding:10px 16px;border-radius:14px;background:#FFF6DF;font-weight:700}
 </style>
 <header>
@@ -50,6 +51,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset
   <h1>오늘의 띠별 운세</h1>
   <p class="lead">내 띠를 누르면 오늘의 운세가 펼쳐집니다. 오늘의 <b>일진</b>(날마다 정해진 60갑자)과 내 띠가 어떤 사이인지 전통 띠 풀이로 따져 별점을 매깁니다.</p>
   <p class="ilji" id="ilji"></p>
+  <nav class="tabs"><a href="#pick">🐾 띠별 운세</a><a href="#saju">📜 내 사주풀이</a></nav>
 </header>
 
 <style>
@@ -63,7 +65,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset
 .ddi[aria-pressed=true] small{color:#E3ECEA}
 .tip{font-size:15px;color:var(--sub);margin-top:12px}
 </style>
-<section>
+<section id="pick">
   <h2 style="margin-top:22px">내 띠 고르기</h2>
   <div class="grid" id="grid"></div>
   <p class="tip">띠는 설날(음력 1월 1일)을 기준으로 바뀝니다. 1~2월에 태어나셨다면 앞 해의 띠일 수 있어요. 아래 숫자는 태어난 해의 끝 두 자리입니다.</p>
@@ -95,6 +97,46 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset
 <section id="fortune" aria-live="polite"></section>
 
 <style>
+#saju{margin-top:34px;padding:22px;border-radius:22px;border:3px solid var(--deep)}
+#saju .f{display:grid;gap:12px;margin-top:10px}
+#saju label{font-weight:700;font-size:18px}
+.dt{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px}
+.dt select,.tm select{width:100%;min-height:60px;font:inherit;font-size:19px;padding:0 10px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.tm{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chk{display:flex;align-items:center;gap:10px;font-weight:400!important;font-size:17px!important}
+.chk input{width:26px;height:26px;accent-color:var(--green)}
+.go{min-height:64px;border:0;border-radius:14px;background:var(--deep);color:#fff;font-size:21px;font-weight:900}
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0 6px}
+.pl{border-radius:14px;overflow:hidden;border:2px solid var(--line);text-align:center}
+.pl span{display:block;font-size:14px;background:var(--card);padding:4px 0;color:var(--sub)}
+.pl b{display:block;font-size:30px;line-height:1.25;padding:6px 0 0}
+.pl i{display:block;font-style:normal;font-size:15px;padding:0 0 8px;color:var(--sub)}
+.pl.me{border-color:var(--deep)}
+.ohs{display:grid;gap:8px;margin:14px 0}
+.oh{display:grid;grid-template-columns:4.2em 1fr 2.2em;align-items:center;gap:8px;font-size:17px}
+.bar{height:22px;border-radius:11px;background:var(--card);overflow:hidden}.bar i{display:block;height:100%;border-radius:11px}
+.sbox{margin-top:14px;padding:16px;border-radius:14px;background:var(--card);font-size:18px}
+.sbox h4{margin:0 0 6px;font-size:20px;color:var(--green)}
+.today2{background:#FFF6DF}
+.note{font-size:15px;color:var(--sub)}
+</style>
+<section id="saju">
+  <h2>📜 내 사주풀이</h2>
+  <p style="font-size:17px">태어난 날과 시간을 넣으면 사주팔자(여덟 글자)를 세우고, 타고난 성향과 오행, 오늘 나에게 맞는 운을 풀어 드립니다.</p>
+  <div class="f">
+    <label>태어난 날 (양력)</label>
+    <div class="dt"><select id="by" aria-label="태어난 해"></select><select id="bm" aria-label="태어난 달"></select><select id="bd" aria-label="태어난 날"></select></div>
+    <p class="note" style="margin:0">음력 생일만 아시면 네이버에서 '음력 양력 변환'을 검색해 양력 날짜로 바꿔 넣어 주세요.</p>
+    <label>태어난 시간</label>
+    <div class="tm"><select id="bh" aria-label="시"></select><select id="bi" aria-label="분"></select></div>
+    <label class="chk"><input type="checkbox" id="nt"> 태어난 시간을 몰라요</label>
+    <label class="chk"><input type="checkbox" id="rem" checked> 이 휴대폰에 기억해 두기 (다른 곳으로 보내지 않아요)</label>
+    <button class="go" id="sgo" type="button">내 사주 보기</button>
+  </div>
+  <div id="sres" aria-live="polite"></div>
+</section>
+
+<style>
 .inst{margin-top:28px;padding:22px;border-radius:20px;background:var(--card)}
 .inst ol{margin:0 0 6px;padding-left:1.3em}.inst li{margin-bottom:6px;font-size:17px}
 #installBtn{display:none;width:100%;min-height:60px;margin:6px 0 14px;border-radius:14px;background:var(--yel);color:var(--deep);border:0;font-size:21px;font-weight:900}
@@ -117,6 +159,7 @@ footer a{color:var(--ink);font-weight:700}
 </style>
 <footer>
   <p><b>풀이 방식</b> · 별점은 오늘의 일진 지지와 내 띠의 관계로 정합니다. 삼합(三合)·육합(六合)은 좋게, 충(沖)·형(刑)·원진(怨嗔)·해(害)는 조심으로 보고, 해당 관계가 없으면 오행의 상생·상극으로 봅니다. 행운의 색·숫자·방향은 내 띠의 오행을 살려 주는 오행의 오방색·하도(河圖) 수·방위입니다. 운세 문장은 이 풀이에 맞춰 징검다리가 직접 썼습니다.</p>
+  <p><b>사주풀이 방식</b> · 해는 입춘, 달은 절기(태양의 위치)로 바꾸어 연주·월주를 세우고, 일주는 60갑자 날짜, 시주는 한국 표준시를 30분 늦춰 맞춘 시각으로 정합니다(밤 11시 30분부터는 다음 날로 봅니다). 풀이는 일간(나를 뜻하는 글자)의 성향, 여덟 글자의 오행 분포, 오늘 일진과 나의 관계(십성)를 바탕으로 징검다리가 썼습니다. 입력한 생년월일은 이 휴대폰에만 저장됩니다.</p>
   <p>오늘의 띠별 운세는 <b>재미로 보는 운세</b>입니다. 좋은 말은 힘으로 삼고, 조심하라는 말은 하루를 살피는 계기로만 삼아 주세요. 중요한 결정은 운세가 아니라 충분히 알아보고 내리시길 바랍니다.</p>
   <p>징검다리 블로그 「바람이 전하는 말」에서 생활 경제와 마음공부 이야기를 연재합니다.<br><a href="https://m.blog.naver.com/moonlighting2025" target="_blank" rel="noopener">블로그 보러 가기 →</a><br><a href="/">징검다리 홈페이지로 →</a></p>
 </footer>
@@ -216,6 +259,95 @@ function fb(t){const a=document.createElement('textarea');a.value=t;a.setAttribu
 document.querySelectorAll('.ddi').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.i,true)));
 let saved=null;try{saved=localStorage.getItem('myDdi')}catch(e){}
 if(saved!==null&&D[+saved])show(+saved,false);
+
+
+/* ===== 사주풀이 ===== */
+const OHC=['#1F9D55','#D62828','#C9A227','#9AA3AD','#1B2440'];
+function sunLon(jd){const T=(jd-2451545)/36525,r=Math.PI/180;const L0=280.46646+36000.76983*T+0.0003032*T*T,M=357.52911+35999.05029*T-0.0001537*T*T;const C=(1.914602-0.004817*T-0.000014*T*T)*Math.sin(M*r)+(0.019993-0.000101*T)*Math.sin(2*M*r)+0.000289*Math.sin(3*M*r);const l=L0+C-0.00569-0.00478*Math.sin((125.04-1934.136*T)*r);return ((l%360)+360)%360}
+function pillars(y,mo,d,h,mi,noTime){
+  if(noTime){h=12;mi=0}
+  const jd=(Date.UTC(y,mo-1,d,h,mi)-9*36e5)/864e5+2440587.5,lon=sunLon(jd);
+  let yy=y;if(mo<=2&&lon>=270&&lon<315)yy=y-1;
+  const ys=((yy-4)%10+10)%10,yb=((yy-4)%12+12)%12;
+  const mi2=Math.floor(((lon-315+360)%360)/30),mb=(mi2+2)%12,ms=(((ys%5)*2+2)+mi2)%10;
+  let dd=Date.UTC(y,mo-1,d)/864e5;if(!noTime&&h*60+mi>=23*60+30)dd+=1;
+  const g=(((dd-base+49)%60)+60)%60,ds=g%10,db=g%12;
+  const t=h*60+mi-30,hb=Math.floor((((t+60)%1440)+1440)%1440/120),hs=(((ds%5)*2)+hb)%10;
+  return {y:[ys,yb],m:[ms,mb],d:[ds,db],h:noTime?null:[hs,hb],yb};
+}
+const ILGAN=[
+ ['갑목(甲木)','곧게 뻗은 큰 나무','곧고 정직하며 앞장서는 기질이 있습니다. 한번 마음먹으면 꾸준히 밀고 나가고, 남을 이끄는 데 어울립니다. 다만 굽힐 줄 모르는 고집은 조금 내려놓으면 더 큰 그늘을 드리웁니다.'],
+ ['을목(乙木)','부드러운 풀과 덩굴','부드럽고 섬세하며 어디서든 잘 어울리는 힘이 있습니다. 사람 사이를 잇는 재주가 있고 끈질긴 생활력도 갖췄습니다. 남의 눈치를 너무 보지 말고 내 뜻도 분명히 말하면 좋습니다.'],
+ ['병화(丙火)','온 세상을 비추는 해','밝고 시원시원하며 주변을 환하게 만드는 기질입니다. 정이 많고 숨김이 없어 사람이 모입니다. 다만 쉽게 달아오르고 식을 수 있으니 끝맺음을 챙기면 빛이 오래갑니다.'],
+ ['정화(丁火)','어둠을 밝히는 등불','따뜻하고 섬세하며 속이 깊은 기질입니다. 한 사람 한 사람을 살뜰히 챙기고 예술적 감각이 있습니다. 걱정을 혼자 품기보다 나누면 마음의 불이 더 밝아집니다.'],
+ ['무토(戊土)','넓고 듬직한 큰 산','믿음직하고 너그러우며 쉽게 흔들리지 않는 기질입니다. 사람들이 기대어 쉬는 언덕 같은 존재입니다. 변화가 필요할 때는 조금 더 빨리 움직이는 연습이 도움이 됩니다.'],
+ ['기토(己土)','곡식을 키우는 기름진 밭','꼼꼼하고 실속 있으며 남을 길러 내는 기질입니다. 살림과 관리에 밝고 차분합니다. 생각이 많아 결정을 미루기 쉬우니 작은 일부터 바로 해 보세요.'],
+ ['경금(庚金)','단단한 바위와 쇠','의리 있고 결단력이 있으며 맺고 끊음이 분명한 기질입니다. 어려운 일을 맡으면 끝까지 해냅니다. 말이 날카롭게 들릴 수 있으니 한 번 부드럽게 다듬어 말하면 좋습니다.'],
+ ['신금(辛金)','빛나는 보석','깔끔하고 섬세하며 자존심과 품위를 지키는 기질입니다. 안목이 좋고 맡은 일을 반듯하게 해냅니다. 작은 말에 상처받기 쉬우니 스스로를 너그럽게 대해 주세요.'],
+ ['임수(壬水)','넓은 강과 바다','생각이 넓고 지혜로우며 어디로든 흘러가는 유연함이 있습니다. 새로운 것을 배우고 여행하는 데 밝습니다. 이것저것 벌이기보다 한 물줄기로 모으면 큰 바다를 이룹니다.'],
+ ['계수(癸水)','촉촉한 비와 이슬','차분하고 슬기로우며 남의 마음을 잘 헤아리는 기질입니다. 조용히 주변을 적셔 살리는 힘이 있습니다. 혼자 삭이지 말고 가까운 이에게 마음을 털어놓으면 좋습니다.']
+];
+const LACK=[
+ '목(木)이 적습니다. 초록색 옷이나 화분을 곁에 두고, 아침 산책·새로운 배움으로 자라는 기운을 채워 보세요.',
+ '화(火)가 적습니다. 붉은색 소품을 쓰고 햇볕을 자주 쬐며, 사람들과 웃고 어울리는 시간을 늘려 보세요.',
+ '토(土)가 적습니다. 노란색·흙색을 가까이 하고, 텃밭 가꾸기나 정리정돈처럼 차분히 다지는 일을 해 보세요.',
+ '금(金)이 적습니다. 흰색·은색을 가까이 하고, 계획을 세워 결단하고 마무리하는 습관을 들여 보세요.',
+ '수(水)가 적습니다. 검정·남색을 가까이 하고, 물을 자주 마시며 독서와 명상으로 마음을 고요히 해 보세요.'
+];
+const MANY=['목(木)이 많아 뻗어 나가는 힘이 넘칩니다. 벌인 일을 마무리하는 데 마음을 쓰세요.','화(火)가 많아 열정이 넘칩니다. 서두르지 말고 쉬는 시간을 꼭 챙기세요.','토(土)가 많아 듬직합니다. 고여 있지 않도록 새로운 바람을 들이세요.','금(金)이 많아 단단합니다. 말과 마음을 부드럽게 쓰면 복이 됩니다.','수(水)가 많아 생각이 깊습니다. 생각만 하지 말고 몸을 움직여 실천해 보세요.'];
+const SIPSUNG={
+ 비견:[3,'친구 같은 기운이 들어오는 날','동료·친구와 힘을 합치면 일이 쉬워집니다. 내 몫은 내가 챙기되 나눌 것은 기꺼이 나누세요.'],
+ 겁재:[2,'경쟁하는 기운이 들어오는 날','돈 빌려주기, 보증, 큰 지출은 오늘 미루세요. 욕심을 덜면 손해 볼 일이 없습니다.'],
+ 식신:[4,'먹고 즐기는 복이 들어오는 날','맛있는 음식, 취미, 대화에 복이 있습니다. 하고 싶던 일을 즐겁게 시작해 보세요.'],
+ 상관:[3,'말과 재주가 빛나는 날','표현력이 좋아지는 날입니다. 다만 윗사람에게 바른말이 지나치지 않도록 말끝을 부드럽게 하세요.'],
+ 편재:[4,'뜻밖의 재물이 오가는 날','움직이는 만큼 이익이 따르는 날입니다. 다만 쉽게 들어온 돈은 쉽게 나가니 씀씀이를 살피세요.'],
+ 정재:[4,'차곡차곡 재물이 쌓이는 날','성실하게 한 만큼 돌아오는 날입니다. 가계부 정리, 저축처럼 알뜰한 일에 좋습니다.'],
+ 편관:[2,'부담과 긴장이 생기기 쉬운 날','갑작스러운 일이 생길 수 있으니 여유 있게 움직이세요. 무리하지 않으면 오히려 실력이 드러납니다.'],
+ 정관:[4,'인정과 믿음을 얻는 날','약속과 원칙을 지키면 신뢰가 쌓이는 날입니다. 공적인 일, 서류 일에 좋습니다.'],
+ 편인:[3,'생각과 영감이 깊어지는 날','혼자 공부하거나 궁리하기 좋은 날입니다. 다만 잡생각이 많아질 수 있으니 산책으로 머리를 비우세요.'],
+ 정인:[5,'도움과 보살핌을 받는 날','윗사람이나 가족의 도움이 따르는 날입니다. 배우고 문서를 챙기는 일에 좋은 기운이 있습니다.']
+};
+const SSH={비견:'比肩',겁재:'劫財',식신:'食神',상관:'傷官',편재:'偏財',정재:'正財',편관:'偏官',정관:'正官',편인:'偏印',정인:'正印'};
+function sipsung(dm,t){const a=GANOH[dm],b=GANOH[t],same=(dm%2)===(t%2);
+  if(a===b)return same?'비견':'겁재'; if(SAENG(a)===b)return same?'식신':'상관'; if(GEUK(a)===b)return same?'편재':'정재';
+  if(GEUK(b)===a)return same?'편관':'정관'; return same?'편인':'정인'}
+/* 입력칸 채우기 */
+const opt=(a,v)=>a.map(x=>`<option value="${x[0]}"${x[0]==v?' selected':''}>${x[1]}</option>`).join('');
+const yrs=[];for(let y=now.getFullYear();y>=1930;y--)yrs.push([y,y+'년']);
+$('by').innerHTML=opt(yrs,1960);$('bm').innerHTML=opt([...Array(12)].map((_,i)=>[i+1,(i+1)+'월']),1);
+function fillDays(){const y=+$('by').value,m=+$('bm').value,n=new Date(y,m,0).getDate(),cur=+$('bd').value||1;$('bd').innerHTML=opt([...Array(n)].map((_,i)=>[i+1,(i+1)+'일']),Math.min(cur,n))}
+fillDays();$('by').addEventListener('change',fillDays);$('bm').addEventListener('change',fillDays);
+$('bh').innerHTML=opt([...Array(24)].map((_,i)=>[i,(i<12?'오전 ':'오후 ')+((i%12)||12)+'시']),9);
+$('bi').innerHTML=opt([...Array(12)].map((_,i)=>[i*5,(i*5)+'분']),0);
+$('nt').addEventListener('change',()=>{$('bh').disabled=$('bi').disabled=$('nt').checked});
+function readSaved(){try{return JSON.parse(localStorage.getItem('mySaju')||'null')}catch(e){return null}}
+function runSaju(scroll){
+  const y=+$('by').value,m=+$('bm').value,d=+$('bd').value,hh=+$('bh').value,mm=+$('bi').value,nt=$('nt').checked;
+  try{if($('rem').checked)localStorage.setItem('mySaju',JSON.stringify({y,m,d,hh,mm,nt}));else localStorage.removeItem('mySaju')}catch(e){}
+  const P=pillars(y,m,d,hh,mm,nt),cols=[['시주',P.h],['일주',P.d],['월주',P.m],['연주',P.y]];
+  const cnt=[0,0,0,0,0];cols.forEach(c=>{if(c[1]){cnt[GANOH[c[1][0]]]++;cnt[JIOH[c[1][1]]]++}});
+  const tot=cnt.reduce((a,b)=>a+b,0),mx=Math.max(...cnt),lack=cnt.map((c,i)=>c===0?i:-1).filter(i=>i>=0),many=cnt.map((c,i)=>c>=3?i:-1).filter(i=>i>=0);
+  const dm=P.d[0],IG=ILGAN[dm],ss=sipsung(dm,dg),S=SIPSUNG[ss];
+  let st=S[0],extra='';
+  if(has(YUKHAP,P.d[1],dj)){st++;extra=`오늘의 ${JI[dj]}(${JIH[dj]})가 나의 일지 ${JI[P.d[1]]}와 육합을 이뤄 마음 맞는 사람을 만나기 좋습니다.`}
+  else if((P.d[1]+6)%12===dj){st--;extra=`오늘의 ${JI[dj]}(${JIH[dj]})가 나의 일지 ${JI[P.d[1]]}와 충을 이루니 가까운 사이일수록 말을 아끼세요.`}
+  st=Math.max(1,Math.min(5,st));
+  const ddi=D[P.yb][0];
+  $('sres').innerHTML=`<div class="pillars">${cols.map(c=>c[1]?`<div class="pl${c[0]==='일주'?' me':''}"><span>${c[0]}${c[0]==='일주'?' (나)':''}</span><b><span style="all:unset;color:${OHC[GANOH[c[1][0]]]}">${GANH[c[1][0]]}</span><br><span style="all:unset;color:${OHC[JIOH[c[1][1]]]}">${JIH[c[1][1]]}</span></b><i>${GAN[c[1][0]]}${JI[c[1][1]]}</i></div>`:`<div class="pl"><span>${c[0]}</span><b>?</b><i>시간 모름</i></div>`).join('')}</div>
+  <p class="note">${y}년 ${m}월 ${d}일${nt?'':` ${hh}시 ${mm}분`} · 사주로 보는 띠는 <b>${ddi}띠</b>입니다(입춘 기준).</p>
+  <div class="sbox"><h4>타고난 나: ${IG[0]} · ${IG[1]}</h4>${IG[2]}</div>
+  <div class="sbox"><h4>여덟 글자의 오행</h4><div class="ohs">${cnt.map((c,i)=>`<div class="oh"><b style="color:${OHC[i]}">${OH[i]}</b><div class="bar"><i style="width:${tot?c/mx*100:0}%;background:${OHC[i]}"></i></div><span>${c}</span></div>`).join('')}</div>${many.map(i=>MANY[i]).join(' ')} ${lack.map(i=>LACK[i]).join(' ')}${!many.length&&!lack.length?'다섯 기운이 고루 들어 있어 균형이 좋은 편입니다.':''}${many.length&&!lack.length?' 다섯 기운이 모두 들어 있는 것은 좋은 점입니다.':''}</div>
+  <div class="sbox today2"><h4>오늘(${GAN[dg]}${JI[dj]}일) 나의 운 <span class="stars" style="font-size:22px">${'★'.repeat(st)}${'☆'.repeat(5-st)}</span></h4><b>${ss}(${SSH[ss]}) · ${S[1]}</b><br>${S[2]} ${extra}</div>
+  <button class="share" id="sshare" type="button">내 사주풀이 복사하기</button>
+  <button class="again" id="sddi" type="button">${ddi}띠 오늘의 운세 보기</button>
+  <p class="note">사주풀이는 전통 명리의 기본 원리를 쉽게 풀어 쓴 참고용 글입니다. 사주는 보는 사람마다 해석이 다르니 재미와 성찰의 계기로 삼아 주세요.</p>`;
+  const txt=`[징검다리 사주풀이] ${cols.slice().reverse().map(c=>c[1]?GAN[c[1][0]]+JI[c[1][1]]:'시간모름').join(' ')}\n타고난 나: ${IG[0]} — ${IG[1]}\n${IG[2]}\n오늘(${GAN[dg]}${JI[dj]}일): ${ss} · ${S[1]} ${'★'.repeat(st)}\n${S[2]}\n\n더 보기: https://limjongtaek19-collab.github.io/ddi/#saju`;
+  $('sshare').addEventListener('click',()=>{copy(txt,$('sshare'));setTimeout(()=>$('sshare').textContent='내 사주풀이 복사하기',2600)});
+  $('sddi').addEventListener('click',()=>show(P.yb,true));
+  if(scroll)$('sres').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('sgo').addEventListener('click',()=>runSaju(true));
+{const s=readSaved();if(s){$('by').value=s.y;$('bm').value=s.m;fillDays();$('bd').value=s.d;$('bh').value=s.hh;$('bi').value=s.mm;$('nt').checked=!!s.nt;$('bh').disabled=$('bi').disabled=!!s.nt;runSaju(false)}}
 
 let deferred=null;
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
