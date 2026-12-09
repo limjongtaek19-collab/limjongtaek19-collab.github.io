@@ -1,0 +1,1 @@
+# 징검다리 쇼츠 제작실\n\n블로그 원고를 쇼츠 대본과 SRT로 바꾸고 미르의 쇼츠 MCP 도구를 사용하는 웹앱입니다.\n\n이 디렉터리에서 `node build.mjs`를 실행하면 Cloudflare Worker용 `dist/server/index.js`가 생성됩니다. Worker 환경에 미르에 등록한 `MIRR_CLIENT_ID`를 지정하세요. 등록한 리디렉션 주소는 배포 주소의 `/mirr/callback`입니다. GitHub Pages는 정적 호스팅이므로 이 Worker는 별도 런타임에 배포해야 합니다.\n
