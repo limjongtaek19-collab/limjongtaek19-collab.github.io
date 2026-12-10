@@ -13,6 +13,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build the Studio image
-        run: docker build -f studio-server/Dockerfile -t shorts-studio .
+        run: docker build --target test -f studio-server/Dockerfile -t shorts-studio .
       - name: Verify video rendering
-        run: docker run --rm -v "$PWD/studio-server/test_pipeline.py:/app/studio-server/test_pipeline.py:ro" shorts-studio python -m unittest discover -s studio-server
+        run: docker run --rm shorts-studio python -m unittest discover -s studio-server
