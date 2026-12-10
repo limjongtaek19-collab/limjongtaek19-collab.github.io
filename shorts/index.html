@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101c2e">
+<title>징검다리 AI Shorts Studio</title>
+<style>
+:root{color-scheme:dark;--navy:#101c2e;--panel:#16263a;--line:#31435a;--text:#f8f6ef;--muted:#b7c5d3;--gold:#f1ca78;--mint:#9ce5ce}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--navy);color:var(--text);font:17px/1.6 "Noto Sans KR",system-ui,sans-serif}a{color:var(--mint)}header,.shell{max-width:1160px;margin:auto;padding-inline:32px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:84px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;font-weight:800}.mark{width:36px;height:36px;border-radius:11px;background:var(--gold);display:grid;place-items:center;color:var(--navy);font-size:24px}.home{color:var(--muted);font-size:15px;padding-block:20px}.intro{padding:50px 0 28px}.intro h1{font-size:clamp(34px,6vw,62px);letter-spacing:-.055em;line-height:1.1;margin:0 0 16px}.intro h1 span{color:var(--gold)}p{margin:0;color:var(--muted)}.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px;min-width:0}.card h2{font-size:23px;margin:0 0 18px;letter-spacing:-.035em}label,legend{display:block;font-weight:700;margin-bottom:8px}textarea,input[type=password]{width:100%;background:#0e1a2a;color:var(--text);border:1px solid #4b6178;border-radius:12px;font:inherit;padding:13px;resize:vertical}fieldset{padding:0;margin:20px 0;border:0;min-width:0}.choices,.actions{display:flex;flex-wrap:wrap;gap:10px}.choices label{flex:1;min-width:100px;display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid #4b6178;border-radius:12px;min-height:60px;padding:8px;margin:0}.choices label:has(:checked){background:#203d42;border-color:var(--mint);color:var(--mint)}input{accent-color:var(--mint)}button,.action{font:inherit;font-weight:750;border:1px solid #587086;border-radius:12px;background:#22354b;color:var(--text);min-height:60px;padding:10px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.primary{width:100%;background:var(--gold);color:#172232;border-color:var(--gold)}button:disabled{background:#273447;border-color:#48566b;color:#b7c5d3;cursor:default}.subtle{font-size:15px;margin-top:10px}.notice{color:var(--mint);padding-top:10px;overflow-wrap:anywhere}.preview-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.ratio{color:var(--mint);font-size:15px;white-space:nowrap}.screen{position:relative;margin:0 auto 18px;width:min(100%,254px);aspect-ratio:9/16;border:1px solid #4b6178;border-radius:18px;overflow:hidden;background:#0b1727}.screen img,.screen video{width:100%;height:100%;object-fit:cover;display:block}.screen::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#071327 98%);pointer-events:none}.screen:has(video:not([hidden]))::after{display:none}.cover-text{position:absolute;z-index:1;bottom:24px;left:20px;right:20px;font-size:26px;line-height:1.25;font-weight:800}.cover-text small{display:block;font-size:15px;color:var(--mint);margin-bottom:8px}.result{margin-top:20px}.result h3{margin:0 0 12px}.result li{margin:8px 0}.guide{margin:24px 0 44px}.guide ol{padding-left:25px;margin:0 0 16px}.guide .actions a{flex:1}.credential{margin-bottom:18px}.check{display:flex;align-items:center;gap:9px;margin:0 0 20px;min-height:44px}progress{width:100%;accent-color:var(--mint);margin-top:12px}:focus-visible{outline:3px solid var(--mint);outline-offset:3px}@media(max-width:720px){header,.shell{padding-inline:16px}header{min-height:68px}.intro{padding:32px 0 24px}.grid{grid-template-columns:1fr;gap:16px}.card{padding:18px;border-radius:17px}.guide{margin-top:16px}.screen{width:min(100%,232px)}}
+</style>
+</head>
+<body>
+<header><div class="brand"><span class="mark" aria-hidden="true">»</span> 징검다리</div><a class="home" href="https://limjongtaek19-collab.github.io/">징검다리 홈 ↗</a></header>
+<main class="shell">
+<section class="intro"><h1>AI Shorts <span>Studio</span></h1><p>블로그 글이나 아이디어를 40~60초 세로 영상으로 만들어 보세요.</p></section>
+<div class="grid">
+<section class="card">
+<h2>새 쇼츠 만들기</h2>
+<form id="create">
+<label for="source">블로그 주소 또는 주제</label>
+<textarea id="source" minlength="2" maxlength="1200" rows="3" placeholder="예) 퇴근 후 마음을 정리하는 3가지 습관" required></textarea>
+<fieldset><legend>한국어 내레이션</legend><div class="choices"><label><input type="radio" name="voice" value="female" checked> 여성</label><label><input type="radio" name="voice" value="male"> 남성</label></div></fieldset>
+<label class="check"><input id="music" type="checkbox" checked> 잔잔한 배경음악 넣기</label>
+<div class="credential" id="credential" hidden><label for="access">스튜디오 접속 암호</label><input id="access" type="password" autocomplete="current-password"></div>
+<button class="primary" id="submit" disabled>쇼츠 만들기</button>
+<progress id="progress" max="100" hidden aria-label="제작 진행률"></progress>
+<p class="notice" id="status" role="status">제작 서버 연결 상태를 확인하고 있습니다.</p>
+<p class="subtle">AI 음성과 장면 이미지에 자막을 더해 MP4로 저장합니다.</p>
+</form>
+</section>
+<section class="card">
+<div class="preview-head"><h2>영상 미리보기</h2><span class="ratio">9:16 · MP4</span></div>
+<div class="screen"><img id="cover" src="cover.jpg" alt=""><div class="cover-text" id="coverText"><small>화면 구성 예시</small>일상에 쉼을<br>더하는 순간</div><video id="video" controls playsinline preload="metadata" hidden></video></div>
+<div class="actions" id="actions" hidden><a id="download" class="action" download="jinggeomdari-short.mp4">MP4 저장</a><button type="button" id="share" hidden>영상 공유</button></div>
+<div class="result" id="result" hidden><h3 id="title"></h3><details><summary>장면별 대본 보기</summary><ol id="scenes"></ol></details></div>
+</section>
+</div>
+<section class="card guide"><h2>Edits에서 편집하고 Instagram에 게시하기</h2>
+<ol><li>완성된 MP4를 휴대전화에 저장합니다.</li><li>Edits에서 새 프로젝트를 열고 저장한 영상을 선택합니다.</li><li>편집이 끝나면 Edits에서 Instagram으로 공유하거나 Instagram 앱에서 릴스를 올립니다.</li></ol>
+<div class="actions"><a class="action" id="edits" href="https://play.google.com/store/apps/details?id=com.instagram.basel" target="_blank" rel="noopener">Google Play에서 Edits 보기</a><a class="action" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram 열기</a></div>
+</section>
+</main>
+<script>
+const byId = (id) => document.getElementById(id);
+const submit = byId('submit');
+const status = byId('status');
+const progress = byId('progress');
+const video = byId('video');
+let videoFile;
+let videoUrl;
+if (/Android/i.test(navigator.userAgent) && /Chrome\//.test(navigator.userAgent)) {
+  const edits = byId('edits');
+  edits.removeAttribute('target');
+  edits.href = 'intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.instagram.basel;S.browser_fallback_url=' + encodeURIComponent(edits.href) + ';end';
+  edits.textContent = 'Edits 열기';
+}
+async function request(path, options) {
+  const response = await fetch(path, {cache:'no-store', ...options});
+  if (!response.headers.get('content-type')?.includes('application/json')) throw new Error('현재 주소에서는 영상 제작 서버에 연결할 수 없습니다.');
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || '요청을 처리하지 못했습니다.');
+  return data;
+}
+request('api/status').then(({enabled}) => {
+  if (!enabled) throw new Error('제작 서버에 AI 설정이 필요합니다.');
+  byId('credential').hidden = false;
+  byId('access').required = true;
+  submit.disabled = false;
+  status.textContent = '';
+}).catch(({message}) => { status.textContent = message; });
+byId('create').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  submit.disabled = true;
+  progress.hidden = false;
+  progress.removeAttribute('value');
+  status.textContent = '제작 요청을 보내고 있습니다.';
+  const auth = {Authorization:'Bearer ' + byId('access').value};
+  try {
+    const {id} = await request('api/jobs', {method:'POST',headers:{...auth,'Content-Type':'application/json'},body:JSON.stringify({
+      source:byId('source').value, voice:new FormData(event.target).get('voice'), music:byId('music').checked
+    })});
+    while (true) {
+      const job = await request('api/jobs/' + id, {headers:auth});
+      if (job.error) throw new Error(job.error);
+      status.textContent = job.status;
+      progress.value = job.progress;
+      if (job.progress === 100) {
+        const response = await fetch('api/jobs/' + id + '/video', {headers:auth,cache:'no-store'});
+        if (!response.ok) throw new Error('영상 파일을 가져오지 못했습니다.');
+        videoFile = new File([await response.blob()], 'jinggeomdari-short.mp4', {type:'video/mp4'});
+        if (videoUrl) URL.revokeObjectURL(videoUrl);
+        videoUrl = URL.createObjectURL(videoFile);
+        byId('cover').hidden = byId('coverText').hidden = true;
+        video.src = byId('download').href = videoUrl;
+        video.hidden = byId('actions').hidden = byId('result').hidden = false;
+        byId('share').hidden = !navigator.canShare?.({files:[videoFile]});
+        byId('title').textContent = job.title;
+        byId('scenes').replaceChildren(...job.scenes.map(scene => {
+          const li = document.createElement('li');
+          li.textContent = scene;
+          return li;
+        }));
+        break;
+      }
+      await new Promise(resolve => setTimeout(resolve, 2000));
+    }
+  } catch ({message}) {
+    status.textContent = message;
+  } finally {
+    submit.disabled = false;
+    progress.hidden = true;
+  }
+});
+byId('share').addEventListener('click', async () => {
+  try { await navigator.share({files:[videoFile]}); }
+  catch (error) { if (error.name !== 'AbortError') status.textContent = '공유할 수 없습니다. MP4 저장을 이용해 주세요.'; }
+});
+</script>
+</body>
+</html>
