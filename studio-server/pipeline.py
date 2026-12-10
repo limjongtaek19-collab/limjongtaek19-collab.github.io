@@ -8,8 +8,10 @@ import re
 import socket
 import subprocess
 import urllib.request
+from contextlib import contextmanager
+from urllib.error import HTTPError
 from html.parser import HTMLParser
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import quote, urljoin, urlsplit
 
 
 class BlogText(HTMLParser):
@@ -39,41 +41,69 @@ class PublicHTTPS(http.client.HTTPSConnection):
         )
 
 
+# The site's own blog providers can use the server's configured outbound proxy.
+TRUSTED_BLOGS = {
+    "jingumdari.wordpress.com", "m.blog.naver.com", "write0584.tistory.com",
+    "snowball-2026.tistory.com", "j-lifeinsite.blogspot.com",
+}
+BLOG_AGENT = "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/131.0.0.0 Mobile Safari/537.36"
+
+
+class ManualRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+@contextmanager
+def public_blog_response(hostname, path):
+    if hostname in TRUSTED_BLOGS and urllib.request.getproxies().get("https"):
+        opener = urllib.request.build_opener(ManualRedirect())
+        request = urllib.request.Request("https://" + hostname + path, headers={"User-Agent": BLOG_AGENT})
+        try:
+            response = opener.open(request, timeout=12)
+        except HTTPError as error:
+            response = error
+        with response:
+            yield response
+        return
+    addresses = {entry[4][0] for entry in socket.getaddrinfo(hostname, 443, type=socket.SOCK_STREAM)}
+    if not addresses or any(not ipaddress.ip_address(ip).is_global or ipaddress.ip_address(ip).is_multicast for ip in addresses):
+        raise ValueError("공개 블로그 주소를 입력해 주세요.")
+    address = sorted(addresses, key=lambda ip: (":" in ip, ip))[0]
+    connection = PublicHTTPS(hostname, address)
+    try:
+        connection.request("GET", path, headers={"User-Agent": BLOG_AGENT})
+        with connection.getresponse() as response:
+            yield response
+    finally:
+        connection.close()
+
+
 def blog_text(url):
     for _ in range(5):
         target = urlsplit(url)
         if target.scheme != "https" or not target.hostname or target.username is not None or target.port not in (None, 443):
             raise ValueError("공개 HTTPS 블로그 글 주소를 입력해 주세요.")
-        hostname = target.hostname
-        if hostname == "blog.naver.com":
-            hostname = "m.blog.naver.com"
-        addresses = {entry[4][0] for entry in socket.getaddrinfo(hostname, 443, type=socket.SOCK_STREAM)}
-        if not addresses or any(not ipaddress.ip_address(ip).is_global or ipaddress.ip_address(ip).is_multicast for ip in addresses):
-            raise ValueError("공개 블로그 주소를 입력해 주세요.")
-        address = sorted(addresses, key=lambda ip: ":" in ip)[0]
-        connection = PublicHTTPS(hostname, address)
-        try:
-            path = target.path or "/"
-            if target.query:
-                path += "?" + target.query
-            connection.request("GET", path, headers={"User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/131.0.0.0 Mobile Safari/537.36"})
-            with connection.getresponse() as response:
-                if response.status in (301, 302, 303, 307, 308):
-                    url = urljoin(url, response.getheader("Location", ""))
-                    continue
-                if response.status != 200 or response.headers.get_content_type() not in {"text/html", "text/plain", "application/xhtml+xml"}:
-                    break
-                body = response.read(1_500_001)
-                if len(body) > 1_500_000:
-                    break
-                parser = BlogText()
-                parser.feed(body.decode(response.headers.get_content_charset() or "utf-8", errors="replace"))
-                text = " ".join(parser.text)[:12000]
-                if len(text) >= 100:
-                    return text
+        hostname = "m.blog.naver.com" if target.hostname == "blog.naver.com" else target.hostname
+        path = quote(target.path or "/", safe="/%:@!$&'()*+,;=")
+        if target.query:
+            path += "?" + quote(target.query, safe="%/?@!$&'()*+,;=:[]")
+        with public_blog_response(hostname, path) as response:
+            status = response.status if hasattr(response, "status") else response.code
+            if status in (301, 302, 303, 307, 308):
+                url = urljoin("https://" + hostname + path, response.headers.get("Location", ""))
+                continue
+            if status != 200 or response.headers.get_content_type() not in {"text/html", "text/plain", "application/xhtml+xml"}:
                 break
-        finally:
-            connection.close()
+            body = response.read(1_500_001)
+            if len(body) > 1_500_000:
+                break
+            parser = BlogText()
+            parser.feed(body.decode(response.headers.get_content_charset() or "utf-8", errors="replace"))
+            text = " ".join(parser.text)[:12000]
+            if len(text) >= 100:
+                return text
+            break
     raise ValueError("블로그 본문을 읽지 못했습니다. 글 본문에서 주제를 뽑아 입력해 주세요.")
 
 
