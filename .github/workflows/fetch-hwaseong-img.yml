@@ -1,0 +1,27 @@
+name: fetch-hwaseong-img
+on:
+  push:
+    paths: ['.github/workflows/fetch-hwaseong-img.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: download
+        run: |
+          mkdir -p hwaseong/img
+          for n in 01 02 03 04 05 06 07 08 09 11 12 13 14 15 16 17 18 19 20; do
+            curl -fsSL -o hwaseong/img/ep$n.jpg "https://i0.wp.com/jingumdari.wordpress.com/wp-content/uploads/2026/12/hwaseong_ep$n.png?w=1200&quality=85&strip=all"
+          done
+          curl -fsSL -o hwaseong/img/ep10.jpg "https://i0.wp.com/jingumdari.wordpress.com/wp-content/uploads/2027/01/hwaseong_ep10.png?w=1200&quality=85&strip=all"
+          ls -la hwaseong/img
+      - name: commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add hwaseong/img
+          git commit -m "화성검록 삽화 1~20화" || echo nothing
+          git push
