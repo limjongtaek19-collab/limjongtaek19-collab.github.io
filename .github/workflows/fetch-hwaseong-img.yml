@@ -14,10 +14,8 @@ jobs:
         run: |
           mkdir -p hwaseong/img
           B=https://i0.wp.com/jingumdari.wordpress.com/wp-content/uploads/2026/12
-          for n in $(seq 71 90); do
-            f="hwaseong_ep$n.png"
-            [ $n = 82 ] && f="ed9994ec84b1eab280eba19d-82ed9994-ec82bded9994.jpg"
-            [ $n = 88 ] && f="ed9994ec84b1eab280eba19d-88ed9994-ec82bded9994.jpg"
+          for n in $(seq 91 100); do
+            f="ed9994ec84b1eab280eba19d-${n}ed9994-ec82bded9994.jpg"
             curl -fsSL -o hwaseong/img/ep$n.jpg "$B/$f?w=1200&quality=85&strip=all" || echo "fail $n"
           done
           true
@@ -27,5 +25,5 @@ jobs:
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add hwaseong/img
-          git commit -m "화성검록 삽화 71~90화" || echo nothing
+          git commit -m "화성검록 삽화 91~100화" || echo nothing
           git push
