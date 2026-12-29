@@ -13,7 +13,7 @@ jobs:
       - name: download
         run: |
           mkdir -p hwaseong/img
-          for n in 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50; do
+          for n in $(seq 51 70); do
             curl -fsSL -o hwaseong/img/ep$n.jpg "https://i0.wp.com/jingumdari.wordpress.com/wp-content/uploads/2026/12/hwaseong_ep$n.png?w=1200&quality=85&strip=all"
           done
           true
@@ -23,5 +23,5 @@ jobs:
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add hwaseong/img
-          git commit -m "화성검록 삽화 36~50화" || echo nothing
+          git commit -m "화성검록 삽화 51~70화" || echo nothing
           git push
